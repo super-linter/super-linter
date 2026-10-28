@@ -39,6 +39,35 @@ Super-linter shipped. In that case, install the dependencies of your repository
 before running Super-linter, or build a container image based on the
 Super-linter image that includes the packages you need.
 
+### Actionlint
+
+Super-linter `v10.0.0` replaces
+[`rhysd/actionlint`](https://github.com/rhysd/actionlint) with its maintained
+fork, [`kjanat/actionlint`](https://github.com/kjanat/actionlint). The command
+name, the configuration filename, and the Super-linter variables to configure
+actionlint don't change.
+
+The fork runs more checks by default, so workflows that passed with Super-linter
+`v9` might fail. For example, actionlint now reports:
+
+- Actions that use the deprecated Node.js 20 runtime, such as
+  `actions/checkout@v4`. Update these actions to a newer version.
+- Unsafe or ineffective `cache-mode` settings, and calls to reusable workflows
+  that don't limit cache access when the workflow runs on low-trust triggers,
+  such as `pull_request_target`. Set `cache-mode` to `read` or `none`, or
+  disable the related
+  [policies](https://github.com/kjanat/actionlint/blob/master/docs/config.md) in
+  your actionlint configuration file.
+
+The text of some error messages changed. If you ignore errors by matching their
+message, either with `ignore` in your actionlint configuration file or with
+`-ignore` in `GITHUB_ACTIONS_COMMAND_ARGS`, check that your patterns still
+match.
+
+The fork supports the `$/` syntax to refer to actions and reusable workflows in
+the same repository. If you added patterns to ignore errors about that syntax,
+you can remove them.
+
 ## Upgrade from >=v8.4.0 to v9.0.0
 
 This section helps you upgrade from Super-linter `>=v8.4.0` to `v9.0.0`.
