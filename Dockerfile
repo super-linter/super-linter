@@ -26,7 +26,7 @@ FROM zricethezav/gitleaks:v8.30.1 AS gitleaks
 FROM yoheimuta/protolint:0.57.0 AS protolint
 FROM ghcr.io/clj-kondo/clj-kondo:2026.08.04-alpine AS clj-kondo
 FROM dart:3.13.4-sdk AS dart
-FROM mcr.microsoft.com/dotnet/sdk:10.0.404-alpine3.24 AS dotnet-sdk
+FROM mcr.microsoft.com/dotnet/sdk:10.0.405-alpine3.24 AS dotnet-sdk
 FROM composer/composer:2.10.3 AS php-composer
 FROM ghcr.io/aquasecurity/trivy:0.74.0 AS trivy
 FROM ghcr.io/yannh/kubeconform:v0.8.0 AS kubeconform
@@ -556,6 +556,8 @@ RUN apk add --no-cache \
 ###################################
 COPY --from=dotnet-sdk /usr/share/dotnet /usr/share/dotnet
 ENV DOTNET_CLI_TELEMETRY_OPTOUT=1
+ENV DOTNET_GENERATE_ASPNET_CERTIFICATE=false
+ENV DOTNET_NOLOGO=true
 # Trigger first run experience by running arbitrary cmd
 RUN dotnet help
 
