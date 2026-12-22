@@ -162,7 +162,7 @@ configure_bash_exec_ignore_libraries_test_case() {
   else
     TEST_FILES_DIRECTORY_NAME="bad"
   fi
-  cp -rv "test/linters/bash_exec_ignore_libraries_true/${TEST_FILES_DIRECTORY_NAME}/"* "${GIT_REPOSITORY_PATH}/"
+  cp -Rv "test/linters/bash_exec_ignore_libraries_true/${TEST_FILES_DIRECTORY_NAME}/"* "${GIT_REPOSITORY_PATH}/"
 
   VALIDATE_ALL_CODEBASE="true"
 
@@ -442,7 +442,7 @@ run_test_case_fix_mode() {
       continue
     fi
     local -l LOWERCASE_LANGUAGE="${LANGUAGE}"
-    cp -rv "${TEST_CASE_FOLDER}/${LOWERCASE_LANGUAGE}" "${LINTERS_TEST_CASES_FIX_MODE_DESTINATION_PATH}/"
+    cp -Rv "${TEST_CASE_FOLDER}/${LOWERCASE_LANGUAGE}" "${LINTERS_TEST_CASES_FIX_MODE_DESTINATION_PATH}/"
   done
 
   # Copy gitignore so we don't commit eventual leftovers from previous runs
@@ -452,10 +452,10 @@ run_test_case_fix_mode() {
   # suitable for fix mode
   local FIX_MODE_LINTERS_CONFIG_DIR="${GIT_REPOSITORY_PATH}/.github/linters"
   mkdir -p "${FIX_MODE_LINTERS_CONFIG_DIR}"
-  cp -rv "test/linters-config/fix-mode/." "${FIX_MODE_LINTERS_CONFIG_DIR}/"
-  cp -rv ".github/linters/eslint.config.mjs" "${FIX_MODE_LINTERS_CONFIG_DIR}/"
-  cp -rv ".editorconfig" "${GIT_REPOSITORY_PATH}/"
-  cp -rv "prettier.config.js" "${GIT_REPOSITORY_PATH}/"
+  cp -Rv "test/linters-config/fix-mode/." "${FIX_MODE_LINTERS_CONFIG_DIR}/"
+  cp -v ".github/linters/eslint.config.mjs" "${FIX_MODE_LINTERS_CONFIG_DIR}/"
+  cp -v ".editorconfig" "${GIT_REPOSITORY_PATH}/"
+  cp -v "prettier.config.js" "${GIT_REPOSITORY_PATH}/"
   git -C "${GIT_REPOSITORY_PATH}" add .
   git -C "${GIT_REPOSITORY_PATH}" commit --no-verify -m "feat: add fix mode test cases"
   initialize_github_sha "${GIT_REPOSITORY_PATH}"
@@ -664,7 +664,7 @@ if [[ "${SAVE_SUPER_LINTER_OUTPUT}" == true ]]; then
       SUPER_LINTER_MAIN_OUTPUT_PATH_PWD="$(pwd)/${SUPER_LINTER_OUTPUT_DIRECTORY_NAME}"
       SUPER_LINTER_OUTPUT_PATH_PWD="${SUPER_LINTER_MAIN_OUTPUT_PATH_PWD}/super-linter"
       mkdir -p "${SUPER_LINTER_MAIN_OUTPUT_PATH_PWD}"
-      cp -r "${SUPER_LINTER_OUTPUT_PATH}" "${SUPER_LINTER_MAIN_OUTPUT_PATH_PWD}/"
+      cp -R "${SUPER_LINTER_OUTPUT_PATH}" "${SUPER_LINTER_MAIN_OUTPUT_PATH_PWD}/"
     fi
 
     for LANGUAGE in "${LANGUAGE_ARRAY[@]}"; do
@@ -766,7 +766,7 @@ if [[ "${VERIFY_FIX_MODE:-}" == "true" ]]; then
       fatal "${BAD_TEST_CASE_DESTINATION_PATH} doesn't exist"
     fi
 
-    if find "${BAD_TEST_CASE_DESTINATION_PATH}" \( -type f ! -readable -or -type d \( ! -readable -or ! -executable -or ! -writable \) \) -print | grep -q .; then
+    if grep -q . < <(find "${BAD_TEST_CASE_DESTINATION_PATH}" \( -type f ! -readable -or -type d \( ! -readable -or ! -executable -or ! -writable \) \) -print); then
       if [[ "${LANGUAGE}" == "ANSIBLE" ]] ||
         [[ "${LANGUAGE}" == "BIOME_FORMAT" ]] ||
         [[ "${LANGUAGE}" == "BIOME_LINT" ]] ||
