@@ -287,7 +287,7 @@ jobs:
       pull-requests: write
     timeout-minutes: 120
     steps:
-      - uses: googleapis/release-please-action@v5.0.1
+      - uses: googleapis/release-please-action@v5.0.3
         id: release
         with:
           config-file: .github/release-please/release-please-config.json
