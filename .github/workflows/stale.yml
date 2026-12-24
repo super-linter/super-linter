@@ -3,8 +3,6 @@ on:
   schedule:
     # every day at 0:00 UTC
     - cron: "0 0 * * *"
-  issue_comment:
-    types: [created, deleted, edited]
 
 name: "Stale[bot]"
 
@@ -17,8 +15,6 @@ jobs:
       issues: write # for actions/stale to close stale issues
       pull-requests: write # for actions/stale to close stale PRs
     runs-on: ubuntu-latest
-    # only run on schedule
-    if: ${{ github.event_name == 'schedule' }}
     timeout-minutes: 120
     steps:
       - name: Mark issue stale
@@ -33,23 +29,3 @@ jobs:
           exempt-issue-labels: "O: backlog 🤖,dependencies,autorelease: pending"
           stale-pr-label: "O: stale 🤖"
           exempt-pr-labels: "O: backlog 🤖,dependencies,autorelease: pending"
-
-  marknotstale:
-    permissions:
-      issues: write # for actions/stale to close stale issues
-      pull-requests: write # for actions/stale to close stale PRs
-    runs-on: ubuntu-latest
-    # do not run on schedule
-    if: "${{ github.event_name == 'issue_comment' && contains(github.event.issue.labels.*.name, 'O: stale 🤖') && github.event.issue.user.type != 'Bot' }}"
-    timeout-minutes: 120
-    steps:
-      - name: Mark issue not stale
-        uses: actions/github-script@v9
-        with:
-          script: |
-            github.rest.issues.removeLabel({
-              issue_number: context.issue.number,
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              name: 'O: stale 🤖'
-            })
