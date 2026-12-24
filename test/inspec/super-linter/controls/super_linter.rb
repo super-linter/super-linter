@@ -34,6 +34,12 @@ control "super-linter-environment-variables" do
     describe os_env("DOTNET_CLI_TELEMETRY_OPTOUT") do
       its("content") { should eq "1" }
     end
+    describe os_env("DOTNET_GENERATE_ASPNET_CERTIFICATE") do
+      its("content") { should eq "false" }
+    end
+    describe os_env("DOTNET_NOLOGO") do
+      its("content") { should eq "true" }
+    end
     describe os_env("POWERSHELL_TELEMETRY_OPTOUT") do
       its("content") { should eq "1" }
     end

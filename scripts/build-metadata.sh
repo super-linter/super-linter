@@ -23,7 +23,7 @@ GetBuildVersion() {
   # Get the version from the version descriptor if changed in the last commit.
   # This assumes that the last commit was a "release preparation" commit that
   # updated the version descriptor
-  if git diff-tree --no-commit-id --name-only -r "${BUILD_REVISION}" | grep -q "${VERSION_FILE_PATH}"; then
+  if grep -q "${VERSION_FILE_PATH}" < <(git diff-tree --no-commit-id --name-only -r "${BUILD_REVISION}"); then
     cat "${VERSION_FILE_PATH}"
   else
     # Fallback on the build revision to avoid that a non-release container image
