@@ -1040,16 +1040,16 @@
         },
         {
             "name": "danog/advanced-json-rpc",
-            "version": "v3.2.5",
+            "version": "v3.2.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/danog/php-advanced-json-rpc.git",
-                "reference": "6e44ed1719dded8c3fdc7e06db8ff30470417a3e"
+                "reference": "3a0ee766a68810aa2c3d5f0c0c3886d6bf9a5751"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/danog/php-advanced-json-rpc/zipball/6e44ed1719dded8c3fdc7e06db8ff30470417a3e",
-                "reference": "6e44ed1719dded8c3fdc7e06db8ff30470417a3e",
+                "url": "https://api.github.com/repos/danog/php-advanced-json-rpc/zipball/3a0ee766a68810aa2c3d5f0c0c3886d6bf9a5751",
+                "reference": "3a0ee766a68810aa2c3d5f0c0c3886d6bf9a5751",
                 "shasum": ""
             },
             "require": {
@@ -1061,7 +1061,8 @@
                 "felixfbecker/php-advanced-json-rpc": "^3"
             },
             "require-dev": {
-                "phpunit/phpunit": "^9"
+                "phpunit/phpunit": "^9",
+                "rector/rector": "^2"
             },
             "type": "library",
             "autoload": {
@@ -1086,9 +1087,9 @@
             "description": "A more advanced JSONRPC implementation",
             "support": {
                 "issues": "https://github.com/danog/php-advanced-json-rpc/issues",
-                "source": "https://github.com/danog/php-advanced-json-rpc/tree/v3.2.5"
+                "source": "https://github.com/danog/php-advanced-json-rpc/tree/v3.2.6"
             },
-            "time": "2026-12-23T09:40:28+00:00"
+            "time": "2026-12-25T12:55:57+00:00"
         },
         {
             "name": "danog/ipc",
@@ -2019,16 +2020,16 @@
         },
         {
             "name": "psalm/plugin-laravel",
-            "version": "v4.25.2",
+            "version": "v4.26.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/psalm/psalm-plugin-laravel.git",
-                "reference": "2c299345a2b27a1f71d82291e544ec91d9aaf032"
+                "reference": "553f2ead66a5213b03e3f424815ab147901666a8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/psalm/psalm-plugin-laravel/zipball/2c299345a2b27a1f71d82291e544ec91d9aaf032",
-                "reference": "2c299345a2b27a1f71d82291e544ec91d9aaf032",
+                "url": "https://api.github.com/repos/psalm/psalm-plugin-laravel/zipball/553f2ead66a5213b03e3f424815ab147901666a8",
+                "reference": "553f2ead66a5213b03e3f424815ab147901666a8",
                 "shasum": ""
             },
             "require": {
@@ -2040,7 +2041,7 @@
                 "psalm/psalm-plugin-api": "^0.4.5 || ^0.5",
                 "sebastian/diff": "^4.0 || ^5.0 || ^6.0 || ^7.0 || ^8.0 || ^9.0",
                 "symfony/console": "^6.4 || ^7.0 || ^8.0",
-                "vimeo/psalm": "^7.43.0@stable"
+                "vimeo/psalm": "^7.44.0@stable"
             },
             "conflict": {
                 "laravel/framework": "<12.27 || 13.0.0 || >=13.1 <13.20",
@@ -2048,7 +2049,7 @@
             },
             "require-dev": {
                 "alies-dev/psalm-tester": "^0.4",
-                "boundwize/structarmed": "^0.22",
+                "boundwize/structarmed": "^0.23",
                 "brianium/paratest": "^7.7",
                 "friendsofphp/php-cs-fixer": "^3.94",
                 "laravel/framework": "^12.27 || ^13.20",
@@ -2107,7 +2108,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-17T21:03:02+00:00"
+            "time": "2026-12-18T00:11:32+00:00"
         },
         {
             "name": "psalm/plugin-mockery",
@@ -3848,16 +3849,16 @@
         },
         {
             "name": "vimeo/psalm",
-            "version": "7.43",
+            "version": "7.44.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/vimeo/psalm.git",
-                "reference": "60a235144a7beb357e7d819394f9a88128448bdd"
+                "reference": "810b702c46c6ea83f85d37235b687ac99ddddbec"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/vimeo/psalm/zipball/60a235144a7beb357e7d819394f9a88128448bdd",
-                "reference": "60a235144a7beb357e7d819394f9a88128448bdd",
+                "url": "https://api.github.com/repos/vimeo/psalm/zipball/810b702c46c6ea83f85d37235b687ac99ddddbec",
+                "reference": "810b702c46c6ea83f85d37235b687ac99ddddbec",
                 "shasum": ""
             },
             "require": {
@@ -3980,7 +3981,7 @@
                 "issues": "https://github.com/vimeo/psalm/issues",
                 "source": "https://github.com/vimeo/psalm"
             },
-            "time": "2026-12-17T00:16:11+00:00"
+            "time": "2026-12-17T21:10:40+00:00"
         },
         {
             "name": "webmozart/assert",
