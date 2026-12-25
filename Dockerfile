@@ -31,7 +31,7 @@ FROM composer/composer:2.11.4 AS php-composer
 FROM ghcr.io/aquasecurity/trivy:0.77.0 AS trivy
 FROM ghcr.io/yannh/kubeconform:v0.8.0 AS kubeconform
 
-FROM python:3.14.7-alpine3.24 AS python-base
+FROM python:3.15.3-alpine3.24 AS python-base
 
 FROM python-base AS clang-format
 
