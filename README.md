@@ -345,6 +345,7 @@ You can configure Super-linter using the following environment variables:
 | **GROOVY_LOG_LEVEL**                                    | `info`                                                                       | npm-groovy-lint log level.                                                                                                                                                                                                                                                                                                                                                  |
 | **IGNORE_GENERATED_FILES**                              | `false`                                                                      | If set to `true`, super-linter will ignore all the files with `@generated` marker but without `@not-generated` marker.                                                                                                                                                                                                                                                      |
 | **IGNORE_GITIGNORED_FILES**                             | `false`                                                                      | If set to `true`, super-linter will ignore all the files that are ignored by Git.                                                                                                                                                                                                                                                                                           |
+| **IGNORE_LINGUIST_GENERATED_FILES**                     | `false`                                                                      | If set to `true`, Super-linter ignores files that Git attributes mark with `linguist-generated` or `linguist-generated=true`.                                                                                                                                                                                                                                               |
 | **JAVA_COMMAND_ARGS**                                   | not set                                                                      | Additional command options to pass to Checkstyle. For more information about the available options, see [checkstyle command line usage](https://checkstyle.org/cmdline.html#Command_line_usage).                                                                                                                                                                            |
 | **JAVA_JVM_COMMAND_ARGS**                               | not set                                                                      | Additional command options to pass to the Java Virtual Machine (JVM) when running Checkstyle. For example, can be used to specify additional configuration parameters via Java properties, such as [Suppression Filter files](https://checkstyle.org/filters/suppressionfilter.html), for example: `-Dorg.checkstyle.sun.suppressionfilter.config=path/to/suppressions.xml` |
 | **JAVA_FILE_NAME**                                      | `sun_checks.xml`                                                             | Filename for [Checkstyle configuration](https://checkstyle.sourceforge.io/config.html). Checkstyle embeds several configuration files, such as `sun_checks.xml`, `google_checks.xml` that you can use without providing your own configuration file.                                                                                                                        |
@@ -782,14 +783,17 @@ while considers this file as not generated:
 echo "@generated" # @not-generated
 ```
 
-Finally, you can set `IGNORE_GITIGNORED_FILES` to `true` to ignore a file if Git
-ignores it too.
+Set `IGNORE_GITIGNORED_FILES` to `true` to ignore a file if Git ignores it too.
+Set `IGNORE_LINGUIST_GENERATED_FILES` to `true` to ignore files with
+`linguist-generated` or `linguist-generated=true` in Git attributes. This option
+requires a Git working tree.
 
 ### Tools that always check the entire workspace
 
 The following linters and formatters ignore the `FILTER_REGEX_INCLUDE`,
 `FILTER_REGEX_EXCLUDE`, `IGNORE_GENERATED_FILES`, `IGNORE_GITIGNORED_FILES`,
-`VALIDATE_ALL_CODEBASE` variables, and always check the entire workspace:
+`IGNORE_LINGUIST_GENERATED_FILES`, `VALIDATE_ALL_CODEBASE` variables, and always
+check the entire workspace:
 
 - ansible-lint
 - Biome

@@ -103,6 +103,11 @@ IGNORE_GITIGNORED_FILES="${IGNORE_GITIGNORED_FILES:-false}"
 export IGNORE_GITIGNORED_FILES
 
 # We want a lowercase value
+declare -l IGNORE_LINGUIST_GENERATED_FILES
+IGNORE_LINGUIST_GENERATED_FILES="${IGNORE_LINGUIST_GENERATED_FILES:-false}"
+export IGNORE_LINGUIST_GENERATED_FILES
+
+# We want a lowercase value
 declare -l MULTI_STATUS
 MULTI_STATUS="${MULTI_STATUS:-true}"
 
@@ -893,7 +898,7 @@ else
   debug "Super-linter summary is disabled. No need to validate its configuration."
 fi
 
-if [[ "${USE_FIND_ALGORITHM}" == "false" ]] || [[ "${IGNORE_GITIGNORED_FILES}" == "true" ]]; then
+if [[ "${USE_FIND_ALGORITHM}" == "false" || "${IGNORE_GITIGNORED_FILES}" == "true" || "${IGNORE_LINGUIST_GENERATED_FILES}" == "true" ]]; then
   debug "Validate the local Git environment"
   ValidateLocalGitRepository
 

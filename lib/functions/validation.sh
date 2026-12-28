@@ -18,6 +18,7 @@ function ValidateBooleanConfigurationVariables() {
   ValidateBooleanVariable "FIX_MODE_TEST_CASE_RUN" "${FIX_MODE_TEST_CASE_RUN}"
   ValidateBooleanVariable "IGNORE_GENERATED_FILES" "${IGNORE_GENERATED_FILES}"
   ValidateBooleanVariable "IGNORE_GITIGNORED_FILES" "${IGNORE_GITIGNORED_FILES}"
+  ValidateBooleanVariable "IGNORE_LINGUIST_GENERATED_FILES" "${IGNORE_LINGUIST_GENERATED_FILES}"
   ValidateBooleanVariable "LOG_DEBUG" "${LOG_DEBUG}"
   ValidateBooleanVariable "LOG_ERROR" "${LOG_ERROR}"
   ValidateBooleanVariable "LOG_NOTICE" "${LOG_NOTICE}"
