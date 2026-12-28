@@ -706,6 +706,9 @@ BuildFileArrays() {
     elif [ "${FILE_TYPE}" == "md" ]; then
       echo "${FILE}" >>"${FILE_ARRAYS_DIRECTORY_PATH}/file-array-MARKDOWN"
       if IsNotSymbolicLink "${FILE}"; then
+        if [[ "${FILE##*/}" == "SKILL.md" ]]; then
+          echo "${FILE_DIR_NAME}" >>"${FILE_ARRAYS_DIRECTORY_PATH}/file-array-MARKDOWN_AGENT_SKILLS"
+        fi
         echo "${FILE}" >>"${FILE_ARRAYS_DIRECTORY_PATH}/file-array-MARKDOWN_PRETTIER"
       else
         debug "Skip adding ${FILE} to MARKDOWN_PRETTIER file array because Prettier doesn't support following symbolic links"

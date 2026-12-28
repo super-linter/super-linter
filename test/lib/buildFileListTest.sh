@@ -278,6 +278,32 @@ BuildFileArraysAnsibleGitHubWorkspaceTest() {
 }
 BuildFileArraysAnsibleGitHubWorkspaceTest
 
+BuildFileArraysMarkdownAgentSkillsTest() {
+  local FUNCTION_NAME="${FUNCNAME[0]}"
+  info "${FUNCTION_NAME} start"
+
+  local GITHUB_WORKSPACE FILE_ARRAYS_DIRECTORY_PATH
+  GITHUB_WORKSPACE="$(mktemp -d)"
+  FILE_ARRAYS_DIRECTORY_PATH="$(mktemp -d)"
+  local SKILL_DIRECTORY="${GITHUB_WORKSPACE}/skills with spaces/example"
+  local LINK_DIRECTORY="${GITHUB_WORKSPACE}/linked"
+  mkdir -p "${SKILL_DIRECTORY}" "${LINK_DIRECTORY}"
+  touch "${SKILL_DIRECTORY}/SKILL.md" "${LINK_DIRECTORY}/skill.md" "${LINK_DIRECTORY}/README.md"
+  ln -s "${SKILL_DIRECTORY}/SKILL.md" "${LINK_DIRECTORY}/SKILL.md"
+
+  BuildFileArraysTest "${GITHUB_WORKSPACE}" "" "" "${FILE_ARRAYS_DIRECTORY_PATH}" "true" \
+    "${SKILL_DIRECTORY}/SKILL.md" "${LINK_DIRECTORY}/SKILL.md" \
+    "${LINK_DIRECTORY}/skill.md" "${LINK_DIRECTORY}/README.md"
+
+  local SKILL_FILE_ARRAY="${FILE_ARRAYS_DIRECTORY_PATH}/file-array-MARKDOWN_AGENT_SKILLS"
+  if [[ ! -f "${SKILL_FILE_ARRAY}" ]] || [[ "$(<"${SKILL_FILE_ARRAY}")" != "${SKILL_DIRECTORY}" ]]; then
+    fatal "Only the directory of the regular SKILL.md should be selected"
+  fi
+  AssertFileContains "${FILE_ARRAYS_DIRECTORY_PATH}/file-array-MARKDOWN" "${SKILL_DIRECTORY}/SKILL.md"
+  notice "${FUNCTION_NAME} PASS"
+}
+BuildFileArraysMarkdownAgentSkillsTest
+
 BuildFileArraysFilterRegexExcludeStartOfStringTest() {
   local FUNCTION_NAME
   FUNCTION_NAME="${FUNCNAME[0]}"

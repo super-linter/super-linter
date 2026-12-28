@@ -30,6 +30,7 @@ FROM mcr.microsoft.com/dotnet/sdk:11.0.101-alpine3.24 AS dotnet-sdk
 FROM composer/composer:2.11.4 AS php-composer
 FROM ghcr.io/aquasecurity/trivy:0.77.0 AS trivy
 FROM ghcr.io/yannh/kubeconform:v0.8.0 AS kubeconform
+FROM ghcr.io/coolapso/agent-skills-validator:0.2.0 AS agent-skills-validator
 
 FROM python:3.14.7-alpine3.24 AS python-base
 
@@ -328,6 +329,12 @@ COPY --from=terragrunt /usr/local/bin/terragrunt /usr/bin/
 #################
 COPY --from=trivy /usr/local/bin/trivy /usr/bin/
 COPY --from=trivy /contrib /contrib
+
+################################
+# Install Agent Skills linter #
+################################
+COPY --from=agent-skills-validator /usr/bin/agent-skills-validator /usr/bin/
+COPY dependencies/agent-skills-validator/LICENSE /usr/share/licenses/agent-skills-validator/LICENSE
 
 ######################
 # Install protolint #

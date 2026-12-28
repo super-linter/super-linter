@@ -56,6 +56,7 @@
 | LATEX                        | Fail ❌           |
 | LUA                          | Fail ❌           |
 | MARKDOWN                     | Fail ❌           |
+| MARKDOWN_AGENT_SKILLS        | Fail ❌           |
 | MARKDOWN_PRETTIER            | Fail ❌           |
 | NATURAL_LANGUAGE             | Fail ❌           |
 | OPENAPI                      | Fail ❌           |

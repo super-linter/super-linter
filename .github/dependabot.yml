@@ -113,6 +113,7 @@ updates:
         # each other
         patterns:
           - aquasecurity/trivy
+          - coolapso/agent-skills-validator
           - alpine/helm
           - alpine/terragrunt
           - dotenvlinter/dotenv-linter
