@@ -53,6 +53,8 @@
 | MARKDOWN                   | Fail ❌           |
 | MARKDOWN_PRETTIER          | Fail ❌           |
 | NATURAL_LANGUAGE           | Fail ❌           |
+| NIX_NIXFMT                 | Fail ❌           |
+| NIX_STATIX                 | Fail ❌           |
 | OPENAPI                    | Fail ❌           |
 | PERL                       | Fail ❌           |
 | PHP_BUILTIN                | Fail ❌           |

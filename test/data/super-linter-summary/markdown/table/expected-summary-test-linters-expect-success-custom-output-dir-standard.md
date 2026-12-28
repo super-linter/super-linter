@@ -58,6 +58,8 @@
 | MARKDOWN                     | Pass ✅           |
 | MARKDOWN_PRETTIER            | Pass ✅           |
 | NATURAL_LANGUAGE             | Pass ✅           |
+| NIX_NIXFMT                   | Pass ✅           |
+| NIX_STATIX                   | Pass ✅           |
 | OPENAPI                      | Pass ✅           |
 | PERL                         | Pass ✅           |
 | PHP_BUILTIN                  | Pass ✅           |

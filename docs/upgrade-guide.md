@@ -2,6 +2,7 @@
 
 This document helps you upgrade from a super-linter version to newer ones:
 
+- [Nix checks](#nix-checks)
 - [Upgrade from >=v9.0.0 to v10.0.0](#upgrade-from-v900-to-v1000)
 - [Upgrade from >=v8.4.0 to v9.0.0](#upgrade-from-v840-to-v900)
 - [Upgrade from >=v8.2.0 to v8.4.0](#upgrade-from-v820-to-v840)
@@ -11,6 +12,12 @@ This document helps you upgrade from a super-linter version to newer ones:
 - [Upgrade from v6 to v7](#upgrade-from-v6-to-v7)
 - [Upgrade from v6.7.0 to v6.8.0](#upgrade-from-v670-to-v680)
 - [Upgrade from v5 to v6](#upgrade-from-v5-to-v6)
+
+## Nix checks
+
+Super-linter now checks `.nix` files with Statix and nixfmt by default. Set
+`VALIDATE_NIX_STATIX: false` or `VALIDATE_NIX_NIXFMT: false` to disable the
+corresponding check. Set `FIX_NIX_NIXFMT: true` to apply formatting.
 
 ## Upgrade from >=v9.0.0 to v10.0.0
 

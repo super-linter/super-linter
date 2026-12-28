@@ -55,6 +55,8 @@ LINTER_NAMES_ARRAY['LUA']="lua"
 LINTER_NAMES_ARRAY['MARKDOWN']="markdownlint"
 LINTER_NAMES_ARRAY['MARKDOWN_PRETTIER']="prettier"
 LINTER_NAMES_ARRAY['NATURAL_LANGUAGE']="textlint"
+LINTER_NAMES_ARRAY['NIX_NIXFMT']="nixfmt"
+LINTER_NAMES_ARRAY['NIX_STATIX']="statix"
 LINTER_NAMES_ARRAY['OPENAPI']="spectral"
 LINTER_NAMES_ARRAY['PERL']="perl"
 LINTER_NAMES_ARRAY['PHP_BUILTIN']="php"
@@ -198,6 +200,8 @@ for LANGUAGE in "${!LINTER_NAMES_ARRAY[@]}"; do
     GET_VERSION_CMD="$("${LINTER}" -v 2>&1 | awk '{ print $2 }')"
   elif [[ ${LINTER} == "mypy" ]]; then
     GET_VERSION_CMD="$("${LINTER}" --version | awk '{ print $2 }')"
+  elif [[ "${LINTER}" == "nixfmt" ]]; then
+    GET_VERSION_CMD="$("${LINTER}" --numeric-version)"
   elif [[ "${LINTER}" == "npm-groovy-lint" ]]; then
     GET_VERSION_CMD="$("${LINTER}" --version | grep 'npm-groovy-lint' | awk '{ print $3 }')"
   elif [[ "${LINTER}" == "pwsh" ]]; then
@@ -246,7 +250,7 @@ for LANGUAGE in "${!LINTER_NAMES_ARRAY[@]}"; do
   elif [[ "${LINTER}" == "zizmor" ]]; then
     GET_VERSION_CMD="$("${LINTER}" --version | awk '{ print $2 }')"
   # Some linters don't support a "get version" command
-  elif [[ ${LINTER} == "bash-exec" ]]; then
+  elif [[ "${LINTER}" == "bash-exec" ]] || [[ "${LINTER}" == "statix" ]]; then
     GET_VERSION_CMD="Version command not supported"
   else
     GET_VERSION_CMD="$("${LINTER}" --version 2>&1)"
