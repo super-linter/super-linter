@@ -492,6 +492,30 @@ AddOptionsToCommandTest() {
   notice "${FUNCTION_NAME} PASS"
 }
 
+RuffNativeConfigDiscoveryTest() (
+  # shellcheck disable=SC2034 # Used by GetLinterRules.
+  local PYTHON_RUFF_USE_NATIVE_CONFIG="true"
+  GetLinterRules "PYTHON_RUFF" "TEMPLATES"
+  GetLinterRules "PYTHON_RUFF_FORMAT" "TEMPLATES"
+
+  # shellcheck source=/dev/null
+  source "lib/functions/linterCommands.sh"
+
+  # shellcheck disable=SC2034 # Referenced by name.
+  local EXPECTED_RUFF_CHECK=(ruff check)
+  # shellcheck disable=SC2034 # Referenced by name.
+  local EXPECTED_RUFF_FORMAT=(ruff format)
+
+  if ! AssertArraysElementsContentMatch "LINTER_COMMANDS_ARRAY_PYTHON_RUFF" "EXPECTED_RUFF_CHECK"; then
+    fatal "Ruff lint command should discover configuration"
+  fi
+  if ! AssertArraysElementsContentMatch "LINTER_COMMANDS_ARRAY_PYTHON_RUFF_FORMAT" "EXPECTED_RUFF_FORMAT"; then
+    fatal "Ruff format command should discover configuration"
+  fi
+
+  notice "${FUNCNAME[0]} PASS"
+)
+
 MarkdownCustomRuleGlobsTest() {
   local FUNCTION_NAME
   FUNCTION_NAME="${FUNCNAME[0]}"
@@ -535,4 +559,5 @@ CommandOptionsTest
 PreCommitCommandTest
 AddOptionsToCommandTest
 AddDebugOptionsToCommandsTest
+RuffNativeConfigDiscoveryTest
 MarkdownCustomRuleGlobsTest
