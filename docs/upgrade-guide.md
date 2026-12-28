@@ -16,6 +16,11 @@ This document helps you upgrade from a super-linter version to newer ones:
 
 This section helps you upgrade from Super-linter `>=v9.0.0` to `v10.0.0`.
 
+### SwiftLint in the standard image
+
+The standard image now checks `.swift` files with SwiftLint. To disable the new
+check in existing workflows, set `VALIDATE_SWIFT_SWIFTLINT` to `false`.
+
 ### Unused npm packages
 
 Super-linter `v10.0.0` doesn't ship the following npm packages anymore because

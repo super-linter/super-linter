@@ -105,6 +105,7 @@ if [[ "${IMAGE}" == "standard" ]]; then
   LINTER_NAMES_ARRAY['RUST_2021']="rustfmt"
   LINTER_NAMES_ARRAY['RUST_2024']="rustfmt"
   LINTER_NAMES_ARRAY['RUST_CLIPPY']="clippy"
+  LINTER_NAMES_ARRAY['SWIFT_SWIFTLINT']="swiftlint"
 fi
 
 echo "Building linter version file: ${VERSION_FILE}"

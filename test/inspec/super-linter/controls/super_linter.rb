@@ -220,6 +220,7 @@ control "super-linter-installed-commands" do
     { linter_name: "spectral" },
     { linter_name: "sqlfluff" },
     { linter_name: "stylelint" },
+    { linter_name: "swiftlint" },
     { linter_name: "terraform" },
     { linter_name: "terragrunt" },
     { linter_name: "textlint" },
@@ -237,6 +238,7 @@ control "super-linter-installed-commands" do
     dotnet
     pwsh
     rustfmt
+    swiftlint
   )
 
   linters.each do |linter|

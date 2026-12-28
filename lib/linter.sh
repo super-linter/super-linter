@@ -703,6 +703,7 @@ UpdateLoopsForImage() {
       "RUST_2021"
       "RUST_2024"
       "RUST_CLIPPY"
+      "SWIFT_SWIFTLINT"
     )
 
     # Remove from LANGUAGE_ARRAY

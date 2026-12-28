@@ -89,6 +89,7 @@
 | SPELL_CODESPELL              | Fail ❌           |
 | STATES                       | Fail ❌           |
 | SQLFLUFF                     | Fail ❌           |
+| SWIFT_SWIFTLINT              | Fail ❌           |
 | TERRAFORM_FMT                | Fail ❌           |
 | TERRAFORM_TFLINT             | Fail ❌           |
 | TERRAGRUNT                   | Fail ❌           |
