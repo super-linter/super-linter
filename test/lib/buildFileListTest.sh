@@ -315,6 +315,33 @@ BuildFileArraysFilterRegexExcludeStartOfStringTest() {
 }
 BuildFileArraysFilterRegexExcludeStartOfStringTest
 
+BuildFileArraysInlineCppTest() {
+  local GITHUB_WORKSPACE
+  GITHUB_WORKSPACE="$(mktemp -d)"
+  initialize_temp_directory_cleanup_traps "${GITHUB_WORKSPACE}"
+
+  local FILE_ARRAYS_DIRECTORY_PATH
+  FILE_ARRAYS_DIRECTORY_PATH="$(mktemp -d)"
+  initialize_temp_directory_cleanup_traps "${FILE_ARRAYS_DIRECTORY_PATH}"
+
+  local INLINE_FILE="${GITHUB_WORKSPACE}/functions.inl"
+  local CPP_FILE="${GITHUB_WORKSPACE}/functions.cpp"
+  printf 'inline int value() { return 1; }\n' >"${INLINE_FILE}"
+  touch "${CPP_FILE}"
+
+  BuildFileArraysTest "${GITHUB_WORKSPACE}" "" "" "${FILE_ARRAYS_DIRECTORY_PATH}" "false" "${INLINE_FILE}" "${CPP_FILE}"
+
+  AssertFileContains "${FILE_ARRAYS_DIRECTORY_PATH}/file-array-CLANG_FORMAT" "${INLINE_FILE}"
+  AssertFileContains "${FILE_ARRAYS_DIRECTORY_PATH}/file-array-CLANG_FORMAT" "${CPP_FILE}"
+  AssertFileContains "${FILE_ARRAYS_DIRECTORY_PATH}/file-array-CPP" "${CPP_FILE}"
+  if AssertFileContains "${FILE_ARRAYS_DIRECTORY_PATH}/file-array-CPP" "${INLINE_FILE}"; then
+    fatal "cpplint does not accept ${INLINE_FILE} with its default extensions"
+  fi
+
+  notice "${FUNCNAME[0]} PASS"
+}
+BuildFileArraysInlineCppTest
+
 BuildFileListValidateAllCodeBaseTest() {
   local FUNCTION_NAME
   FUNCTION_NAME="${1:-${FUNCNAME[0]}}"
