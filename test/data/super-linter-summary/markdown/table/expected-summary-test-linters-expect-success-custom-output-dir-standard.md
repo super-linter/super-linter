@@ -61,6 +61,8 @@
 | OPENAPI                      | Pass ✅           |
 | PERL                         | Pass ✅           |
 | PHP_BUILTIN                  | Pass ✅           |
+| PHP_MAGO_FORMAT              | Pass ✅           |
+| PHP_MAGO_LINT                | Pass ✅           |
 | PHP_PHPCS                    | Pass ✅           |
 | PHP_PHPSTAN                  | Pass ✅           |
 | PHP_PSALM                    | Pass ✅           |

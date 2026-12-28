@@ -16,6 +16,15 @@ This document helps you upgrade from a super-linter version to newer ones:
 
 This section helps you upgrade from Super-linter `>=v9.0.0` to `v10.0.0`.
 
+### Mago PHP checks
+
+Super-linter now includes PHP lint and format checks with Mago. If your workflow
+uses the default set of linters or only lists linters to exclude, it will also
+run these checks. To keep your existing PHP checks, set
+`VALIDATE_PHP_MAGO_LINT: false` and `VALIDATE_PHP_MAGO_FORMAT: false`. Workflows
+that explicitly list the linters to run can add either Mago check with its
+corresponding `VALIDATE_*` variable.
+
 ### Unused npm packages
 
 Super-linter `v10.0.0` doesn't ship the following npm packages anymore because

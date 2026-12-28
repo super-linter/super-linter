@@ -28,6 +28,7 @@ FROM ghcr.io/clj-kondo/clj-kondo:2026.12.07-alpine AS clj-kondo
 FROM dart:3.14.3-sdk AS dart
 FROM mcr.microsoft.com/dotnet/sdk:11.0.101-alpine3.24 AS dotnet-sdk
 FROM composer/composer:2.11.4 AS php-composer
+FROM ghcr.io/carthage-software/mago:1.72.0 AS mago
 FROM ghcr.io/aquasecurity/trivy:0.77.0 AS trivy
 FROM ghcr.io/yannh/kubeconform:v0.8.0 AS kubeconform
 
@@ -367,6 +368,9 @@ COPY --from=actionlint /usr/local/bin/actionlint /usr/bin/
 
 # Install kubeconform
 COPY --from=kubeconform /kubeconform /usr/bin/
+
+# Install Mago
+COPY --from=mago /usr/local/bin/mago /usr/bin/
 
 #####################
 # Install clj-kondo #

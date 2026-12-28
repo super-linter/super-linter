@@ -39,6 +39,7 @@
 | NATURAL_LANGUAGE             | Pass ✅           |
 | POWERSHELL                   | Fail ❌           |
 | PROTOBUF                     | Pass ✅           |
+| PHP_MAGO_FORMAT              | Pass ✅           |
 | PYTHON_BLACK                 | Pass ✅           |
 | PYTHON_ISORT                 | Pass ✅           |
 | PYTHON_RUFF                  | Pass ✅           |

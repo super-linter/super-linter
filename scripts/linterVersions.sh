@@ -58,6 +58,8 @@ LINTER_NAMES_ARRAY['NATURAL_LANGUAGE']="textlint"
 LINTER_NAMES_ARRAY['OPENAPI']="spectral"
 LINTER_NAMES_ARRAY['PERL']="perl"
 LINTER_NAMES_ARRAY['PHP_BUILTIN']="php"
+LINTER_NAMES_ARRAY['PHP_MAGO_FORMAT']="mago"
+LINTER_NAMES_ARRAY['PHP_MAGO_LINT']="mago"
 LINTER_NAMES_ARRAY['PHP_PHPCS']="phpcs"
 LINTER_NAMES_ARRAY['PHP_PHPSTAN']="phpstan"
 LINTER_NAMES_ARRAY['PHP_PSALM']="psalm"
@@ -178,6 +180,8 @@ for LANGUAGE in "${!LINTER_NAMES_ARRAY[@]}"; do
     GET_VERSION_CMD="$(R --slave -e "r_ver <- R.Version()\$version.string; \
                 lintr_ver <- packageVersion('lintr'); \
                 glue::glue('lintr { lintr_ver } on { r_ver }')")"
+  elif [[ "${LINTER}" == "mago" ]]; then
+    GET_VERSION_CMD="$("${LINTER}" --version | awk '{ print $2 }')"
   elif [[ "${LINTER}" == "perl" ]]; then
     GET_VERSION_CMD="$("${LINTER}" --version | grep 'This' | awk '{ print $9 }')"
   elif [[ "${LINTER}" == "php" ]]; then
