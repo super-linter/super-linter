@@ -833,6 +833,10 @@ consider the following if you set `VALIDATE_ALL_CODEBASE` to `false`:
   will not find any files to check unless `VALIDATE_ALL_CODEBASE` is set to
   `true` because these events run against the repository default branch.
 
+Super-linter skips commitlint when the Git range starts and ends at the same
+commit, including when a scheduled or manually triggered workflow runs on the
+default branch.
+
 By setting `FAIL_ON_INVALID_GITHUB_ACTIONS_EVENT_CONFIGURATION` to `true`,
 Super-linter exits with an error if the configuration is not suitable for the
 GitHub event that triggered the issue.

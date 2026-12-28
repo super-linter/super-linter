@@ -598,6 +598,16 @@ ValidateCommitlintConfiguration() {
   debug "Validating Commitlint configuration. Enforce commitlint configuration check: ${ENFORCE_COMMITLINT_CONFIGURATION_CHECK}"
 
   if [[ "${VALIDATE_GIT_COMMITLINT}" == "true" ]]; then
+    local COMMITLINT_BEFORE_SHA
+    if [[ -n "${GITHUB_BEFORE_SHA:-}" && -n "${GITHUB_SHA:-}" ]] &&
+      COMMITLINT_BEFORE_SHA="$(git -C "${GITHUB_WORKSPACE}" rev-parse --verify --quiet --end-of-options "${GITHUB_BEFORE_SHA}^{commit}")" &&
+      [[ "${COMMITLINT_BEFORE_SHA}" == "${GITHUB_SHA}" ]]; then
+      info "Skipping commitlint because the Git range contains no new commits."
+      VALIDATE_GIT_COMMITLINT="false"
+      export VALIDATE_GIT_COMMITLINT
+      return 0
+    fi
+
     local COMMITLINT_VERSION_CHECK_OUTPUT
     COMMITLINT_VERSION_CHECK_OUTPUT="$(commitlint --cwd "${GITHUB_WORKSPACE}" --last)"
     local COMMITLINT_EXIT_CODE=$?
