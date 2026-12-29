@@ -12,6 +12,7 @@
 | BIOME_LINT                 | Pass ✅           |
 | CHECKOV                    | Pass ✅           |
 | CLOJURE                    | Pass ✅           |
+| DOCKERFILE_DOCKERFMT       | Pass ✅           |
 | DOCKERFILE_HADOLINT        | Pass ✅           |
 | EDITORCONFIG               | Pass ✅           |
 | ENV                        | Pass ✅           |

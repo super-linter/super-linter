@@ -121,6 +121,7 @@ updates:
           - golangci/golangci-lint
           - goreleaser/goreleaser
           - hadolint/hadolint
+          - reteps/dockerfmt
           - hashicorp/terraform
           - kustomize/kustomize
           - terraform-linters/tflint

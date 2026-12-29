@@ -13,6 +13,7 @@
 | CSHARP                       | Pass ✅           |
 | CSS                          | Pass ✅           |
 | CSS_PRETTIER                 | Pass ✅           |
+| DOCKERFILE_DOCKERFMT         | Pass ✅           |
 | DOTNET_SLN_FORMAT_ANALYZERS  | Pass ✅           |
 | DOTNET_SLN_FORMAT_STYLE      | Pass ✅           |
 | DOTNET_SLN_FORMAT_WHITESPACE | Pass ✅           |

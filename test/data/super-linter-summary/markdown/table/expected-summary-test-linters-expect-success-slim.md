@@ -20,6 +20,7 @@
 | CSS                        | Pass ✅           |
 | CSS_PRETTIER               | Pass ✅           |
 | DART                       | Pass ✅           |
+| DOCKERFILE_DOCKERFMT       | Pass ✅           |
 | DOCKERFILE_HADOLINT        | Pass ✅           |
 | EDITORCONFIG               | Pass ✅           |
 | ENV                        | Pass ✅           |
