@@ -60,6 +60,16 @@ RUN cmake \
   && ninja clang-format \
   && mv /tmp/llvm-project/llvm/build/bin/clang-format /usr/bin
 
+# Build the statix revision packaged by Nixpkgs using its Cargo.lock.
+FROM python-base AS statix
+
+RUN apk add --no-cache build-base cargo
+
+WORKDIR /tmp/statix
+ADD --checksum=sha256:9b5d1ab85946c4c417586bdf9c21ca826aabf955a57b311a5a02f8b98cfbe4c6 https://codeload.github.com/molybdenumsoftware/statix/tar.gz/76ab2af3b8d8a0a3d75f08935c8e6aaa88f7f1c8 /tmp/statix.tar.gz
+RUN tar -xzf /tmp/statix.tar.gz --strip-components=1 \
+  && cargo install --locked --path bin --root /usr/local
+
 FROM python-base AS python-builder
 
 RUN apk add --no-cache \
@@ -289,6 +299,10 @@ COPY --from=npm-builder /node_modules /node_modules
 # Install shellcheck #
 ######################
 COPY --from=shellcheck /bin/shellcheck /usr/bin/
+
+# Install the official statically linked Linux x86-64 nixfmt release.
+ADD --checksum=sha256:aa029247ab89c897e2f3948463967553f902f86e86e3402fa28cb29c4a44f745 --chmod=755 https://github.com/NixOS/nixfmt/releases/download/v1.5.0/nixfmt /usr/bin/nixfmt
+COPY --from=statix /usr/local/bin/statix /usr/bin/statix
 
 #####################
 # Install Go Linter #

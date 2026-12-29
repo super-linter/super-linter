@@ -33,6 +33,7 @@
 | MARKDOWN              | Pass ✅           |
 | MARKDOWN_PRETTIER     | Pass ✅           |
 | NATURAL_LANGUAGE      | Pass ✅           |
+| NIX_NIXFMT            | Pass ✅           |
 | PROTOBUF              | Pass ✅           |
 | PYTHON_BLACK          | Pass ✅           |
 | PYTHON_ISORT          | Pass ✅           |
