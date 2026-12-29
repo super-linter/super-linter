@@ -61,6 +61,8 @@
 | OPENAPI                      | Fail ❌           |
 | PERL                         | Fail ❌           |
 | PHP_BUILTIN                  | Fail ❌           |
+| PHP_MAGO_FORMAT              | Fail ❌           |
+| PHP_MAGO_LINT                | Fail ❌           |
 | PHP_PHPCS                    | Fail ❌           |
 | PHP_PHPSTAN                  | Fail ❌           |
 | PHP_PSALM                    | Fail ❌           |

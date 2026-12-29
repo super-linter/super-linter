@@ -223,6 +223,8 @@ if [ "${PERL_PERLCRITIC_OPTIONS:-}" != "null" ] && [ -n "${PERL_PERLCRITIC_OPTIO
   fi
 fi
 LINTER_COMMANDS_ARRAY_PHP_BUILTIN=(php -l -c "${PHP_BUILTIN_LINTER_RULES}")
+LINTER_COMMANDS_ARRAY_PHP_MAGO_FORMAT=(mago format --no-extensions)
+LINTER_COMMANDS_ARRAY_PHP_MAGO_LINT=(mago lint --no-extensions)
 LINTER_COMMANDS_ARRAY_PHP_PHPCS=(phpcs --standard="${PHP_PHPCS_LINTER_RULES}")
 LINTER_COMMANDS_ARRAY_PHP_PHPSTAN=(phpstan analyse --no-progress --no-ansi --memory-limit 1G -c "${PHP_PHPSTAN_LINTER_RULES}")
 LINTER_COMMANDS_ARRAY_PHP_PSALM=(psalm --config="${PHP_PSALM_LINTER_RULES}")

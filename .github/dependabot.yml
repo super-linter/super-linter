@@ -135,6 +135,7 @@ updates:
           - dart
           - powershell
           - composer/composer
+          - carthage-software/mago
           - yannh/kubeconform
       docker-base-images:
         applies-to: version-updates
