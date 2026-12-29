@@ -581,6 +581,9 @@ BuildFileArrays() {
       [ "${FILE_TYPE}" == "cuh" ] || [ "${FILE_TYPE}" == "c" ]; then
       echo "${FILE}" >>"${FILE_ARRAYS_DIRECTORY_PATH}/file-array-CPP"
       echo "${FILE}" >>"${FILE_ARRAYS_DIRECTORY_PATH}/file-array-CLANG_FORMAT"
+    elif [ "${FILE_TYPE}" == "inl" ]; then
+      # clang-format supports inline C++ files. cpplint's default extensions omit them.
+      echo "${FILE}" >>"${FILE_ARRAYS_DIRECTORY_PATH}/file-array-CLANG_FORMAT"
     elif [ "${FILE_TYPE}" == "coffee" ]; then
       echo "${FILE}" >>"${FILE_ARRAYS_DIRECTORY_PATH}/file-array-COFFEESCRIPT"
     elif [ "${FILE_TYPE}" == "cs" ]; then
