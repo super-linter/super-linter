@@ -315,6 +315,53 @@ BuildFileArraysFilterRegexExcludeStartOfStringTest() {
 }
 BuildFileArraysFilterRegexExcludeStartOfStringTest
 
+BuildFileArraysLinguistGeneratedTest() {
+  local GITHUB_WORKSPACE
+  GITHUB_WORKSPACE="$(mktemp -d)"
+  initialize_temp_directory_cleanup_traps "${GITHUB_WORKSPACE}"
+  initialize_git_repository "${GITHUB_WORKSPACE}"
+
+  mkdir "${GITHUB_WORKSPACE}/generated"
+  cat >"${GITHUB_WORKSPACE}/.gitattributes" <<'EOF'
+/generated/** linguist-generated=true
+/flagged.cpp linguist-generated
+/explicit-false.cpp linguist-generated=false
+EOF
+  printf '%s\n' 'keep.cpp -linguist-generated' >"${GITHUB_WORKSPACE}/generated/.gitattributes"
+
+  local -a GENERATED_FILES=("${GITHUB_WORKSPACE}/generated/with spaces.cpp" "${GITHUB_WORKSPACE}/flagged.cpp")
+  local -a SOURCE_FILES=("${GITHUB_WORKSPACE}/generated/keep.cpp" "${GITHUB_WORKSPACE}/explicit-false.cpp" "${GITHUB_WORKSPACE}/unmarked.cpp")
+  touch "${GENERATED_FILES[@]}" "${SOURCE_FILES[@]}"
+
+  local FILE_ARRAYS_DIRECTORY_PATH
+  FILE_ARRAYS_DIRECTORY_PATH="$(mktemp -d)"
+  local FILE_ARRAY_CPP_PATH="${FILE_ARRAYS_DIRECTORY_PATH}/file-array-CPP"
+  # shellcheck disable=SC2034
+  local IGNORE_LINGUIST_GENERATED_FILES="false"
+  BuildFileArraysTest "${GITHUB_WORKSPACE}" "" "" "${FILE_ARRAYS_DIRECTORY_PATH}" "false" "${GENERATED_FILES[@]}" "${SOURCE_FILES[@]}"
+  local TEST_FILE
+  for TEST_FILE in "${GENERATED_FILES[@]}" "${SOURCE_FILES[@]}"; do
+    AssertFileContains "${FILE_ARRAY_CPP_PATH}" "${TEST_FILE}"
+  done
+
+  FILE_ARRAYS_DIRECTORY_PATH="$(mktemp -d)"
+  FILE_ARRAY_CPP_PATH="${FILE_ARRAYS_DIRECTORY_PATH}/file-array-CPP"
+  # shellcheck disable=SC2034
+  IGNORE_LINGUIST_GENERATED_FILES="true"
+  BuildFileArraysTest "${GITHUB_WORKSPACE}" "" "" "${FILE_ARRAYS_DIRECTORY_PATH}" "false" "${GENERATED_FILES[@]}" "${SOURCE_FILES[@]}"
+  for TEST_FILE in "${GENERATED_FILES[@]}"; do
+    if AssertFileContains "${FILE_ARRAY_CPP_PATH}" "${TEST_FILE}"; then
+      fatal "Linguist-generated file was selected for linting: ${TEST_FILE}"
+    fi
+  done
+  for TEST_FILE in "${SOURCE_FILES[@]}"; do
+    AssertFileContains "${FILE_ARRAY_CPP_PATH}" "${TEST_FILE}"
+  done
+
+  notice "${FUNCNAME[0]} PASS"
+}
+BuildFileArraysLinguistGeneratedTest
+
 BuildFileListValidateAllCodeBaseTest() {
   local FUNCTION_NAME
   FUNCTION_NAME="${1:-${FUNCNAME[0]}}"

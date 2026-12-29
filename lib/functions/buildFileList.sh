@@ -387,6 +387,25 @@ BuildFileArrays() {
 
   debug "Categorizing the following files: ${RAW_FILE_ARRAY[*]}"
 
+  local -A LINGUIST_GENERATED_PATHS=()
+  if [[ "${IGNORE_LINGUIST_GENERATED_FILES:-false}" == "true" && ${#RAW_FILE_ARRAY[@]} -gt 0 ]]; then
+    local -a GIT_ATTRIBUTE_FIELDS
+    mapfile -d '' -t GIT_ATTRIBUTE_FIELDS < <(
+      git -C "${GITHUB_WORKSPACE}" check-attr -z linguist-generated -- "${RAW_FILE_ARRAY[@]}"
+    )
+    # Git returns a NUL-delimited path, attribute name and value for each path.
+    if [[ ${#GIT_ATTRIBUTE_FIELDS[@]} -ne $((${#RAW_FILE_ARRAY[@]} * 3)) ]]; then
+      error "Failed to read linguist-generated attributes in ${GITHUB_WORKSPACE}"
+      return 1
+    fi
+    local ATTRIBUTE_INDEX
+    for ((ATTRIBUTE_INDEX = 0; ATTRIBUTE_INDEX < ${#GIT_ATTRIBUTE_FIELDS[@]}; ATTRIBUTE_INDEX += 3)); do
+      if [[ "${GIT_ATTRIBUTE_FIELDS[ATTRIBUTE_INDEX + 2]}" == "set" || "${GIT_ATTRIBUTE_FIELDS[ATTRIBUTE_INDEX + 2]}" == "true" ]]; then
+        LINGUIST_GENERATED_PATHS["${GIT_ATTRIBUTE_FIELDS[ATTRIBUTE_INDEX]}"]="true"
+      fi
+    done
+  fi
+
   RENOVATE_SHAREABLE_CONFIG_PRESET_FILE_NAMES_ARRAY=()
   if [[ -n "${RENOVATE_SHAREABLE_CONFIG_PRESET_FILE_NAMES:-}" ]]; then
     # See https://docs.renovatebot.com/config-presets/
@@ -500,6 +519,11 @@ BuildFileArrays() {
     #########################################
     if [ "${IGNORE_GENERATED_FILES}" == "true" ] && IsGenerated "$FILE"; then
       debug "${FILE} is generated. Skipping ${FILE}"
+      continue
+    fi
+
+    if [[ "${LINGUIST_GENERATED_PATHS["${FILE}"]:-}" == "true" ]]; then
+      debug "${FILE} has the linguist-generated Git attribute. Skipping ${FILE}"
       continue
     fi
 
