@@ -15,6 +15,7 @@ FROM golang:1.27.4-alpine AS golang
 FROM golangci/golangci-lint:v2.16.0 AS golangci-lint
 FROM goreleaser/goreleaser:v2.20.6 AS goreleaser
 FROM hadolint/hadolint:v2.16.1-alpine AS dockerfile-lint
+FROM ghcr.io/reteps/dockerfmt:v1.0.0 AS dockerfmt
 FROM registry.k8s.io/kustomize/kustomize:v5.8.3 AS kustomize
 FROM hashicorp/terraform:1.17.3 AS terraform
 FROM koalaman/shellcheck:v0.12.0 AS shellcheck
@@ -45,18 +46,18 @@ RUN apk add --no-cache \
 
 WORKDIR /tmp
 RUN git clone \
-  --branch "llvmorg-$(llvm22-config  --version)" \
+  --branch "llvmorg-$(llvm22-config --version)" \
   --depth 1 \
   https://github.com/llvm/llvm-project.git
 
 WORKDIR /tmp/llvm-project/llvm/build
 RUN cmake \
-  -G Ninja \
-  -DCMAKE_BUILD_TYPE=MinSizeRel \
-  -DLLVM_BUILD_STATIC=ON \
-  -DLLVM_ENABLE_PROJECTS=clang \
-  -DCMAKE_C_COMPILER=clang \
-  -DCMAKE_CXX_COMPILER=clang++ .. \
+    -G Ninja \
+    -DCMAKE_BUILD_TYPE=MinSizeRel \
+    -DLLVM_BUILD_STATIC=ON \
+    -DLLVM_ENABLE_PROJECTS=clang \
+    -DCMAKE_C_COMPILER=clang \
+    -DCMAKE_CXX_COMPILER=clang++ .. \
   && ninja clang-format \
   && mv /tmp/llvm-project/llvm/build/bin/clang-format /usr/bin
 
@@ -88,7 +89,7 @@ RUN apk add --no-cache \
 # apk del --no-network --purge .node-build-deps
 COPY dependencies/package.json dependencies/package-lock.json /
 RUN apk add --no-cache --virtual .node-build-deps \
-  npm \
+    npm \
   && npm install --strict-peer-deps \
   && npm cache clean --force \
   && chown -R "$(id -u)":"$(id -g)" node_modules \
@@ -103,7 +104,8 @@ ENV TFLINT_PLUGIN_DIR="/root/.tflint.d/plugins"
 COPY TEMPLATES/.tflint.hcl /action/lib/.automation/
 
 # Initialize TFLint plugins so we get plugin versions listed when we ask for TFLint version
-RUN --mount=type=secret,id=GITHUB_TOKEN GITHUB_TOKEN=$(cat /run/secrets/GITHUB_TOKEN) tflint --init -c /action/lib/.automation/.tflint.hcl
+RUN --mount=type=secret,id=GITHUB_TOKEN \
+  GITHUB_TOKEN=$(cat /run/secrets/GITHUB_TOKEN) tflint --init -c /action/lib/.automation/.tflint.hcl
 
 FROM python-base AS lintr-installer
 
@@ -206,20 +208,20 @@ RUN apk add --no-cache \
 # Installs Perl dependencies #
 ##############################
 RUN apk add --no-cache --virtual .perl-build-deps \
-  gcc \
-  make \
-  musl-dev \
-  perl-dev \
+    gcc \
+    make \
+    musl-dev \
+    perl-dev \
   && curl --retry 5 --retry-delay 5 -sL https://cpanmin.us/ \
   | perl - -nq --no-wget \
-  Perl::Critic \
-  Perl::Critic::Bangs \
-  Perl::Critic::Community \
-  Perl::Critic::Lax \
-  Perl::Critic::More \
-  Perl::Critic::StricterSubs \
-  Perl::Critic::Swift \
-  Perl::Critic::Tics \
+    Perl::Critic \
+    Perl::Critic::Bangs \
+    Perl::Critic::Community \
+    Perl::Critic::Lax \
+    Perl::Critic::More \
+    Perl::Critic::StricterSubs \
+    Perl::Critic::Swift \
+    Perl::Critic::Tics \
   && rm -rf /root/.cpanm \
   && apk del --no-network --purge .perl-build-deps
 
@@ -227,14 +229,16 @@ RUN apk add --no-cache --virtual .perl-build-deps \
 # Install glibc #
 #################
 COPY scripts/install-glibc.sh /
-RUN --mount=type=secret,id=GITHUB_TOKEN /install-glibc.sh \
+RUN --mount=type=secret,id=GITHUB_TOKEN \
+  /install-glibc.sh \
   && rm -rf /install-glibc.sh
 
 ##################
 # Install chktex #
 ##################
 COPY scripts/install-chktex.sh /
-RUN --mount=type=secret,id=GITHUB_TOKEN /install-chktex.sh && rm -rf /install-chktex.sh
+RUN --mount=type=secret,id=GITHUB_TOKEN \
+  /install-chktex.sh && rm -rf /install-chktex.sh
 # Set work directory back to root because some scripts depend on it
 WORKDIR /
 
@@ -242,7 +246,8 @@ WORKDIR /
 # Install luacheck and luarocks #
 #################################
 COPY scripts/install-lua.sh /
-RUN --mount=type=secret,id=GITHUB_TOKEN /install-lua.sh && rm -rf /install-lua.sh
+RUN --mount=type=secret,id=GITHUB_TOKEN \
+  /install-lua.sh && rm -rf /install-lua.sh
 
 ############################
 # Install PHP dependencies #
@@ -256,7 +261,8 @@ COPY --from=php-linters /app/vendor "${PHP_COMPOSER_PACKAGES_DIR}"
 ##################
 COPY scripts/install-ktlint.sh /
 COPY dependencies/ktlint /ktlint
-RUN --mount=type=secret,id=GITHUB_TOKEN /install-ktlint.sh \
+RUN --mount=type=secret,id=GITHUB_TOKEN \
+  /install-ktlint.sh \
   && rm -rfv /install-ktlint.sh /ktlint
 
 ######################
@@ -264,7 +270,8 @@ RUN --mount=type=secret,id=GITHUB_TOKEN /install-ktlint.sh \
 ######################
 COPY scripts/install-checkstyle.sh /
 COPY dependencies/checkstyle /checkstyle
-RUN --mount=type=secret,id=GITHUB_TOKEN /install-checkstyle.sh \
+RUN --mount=type=secret,id=GITHUB_TOKEN \
+  /install-checkstyle.sh \
   && rm -rfv /install-checkstyle.sh /checkstyle
 
 ##############################
@@ -272,7 +279,8 @@ RUN --mount=type=secret,id=GITHUB_TOKEN /install-checkstyle.sh \
 ##############################
 COPY scripts/install-google-java-format.sh /
 COPY dependencies/google-java-format /google-java-format
-RUN --mount=type=secret,id=GITHUB_TOKEN /install-google-java-format.sh \
+RUN --mount=type=secret,id=GITHUB_TOKEN \
+  /install-google-java-format.sh \
   && rm -rfv /install-google-java-format.sh /google-java-format
 
 ################
@@ -343,6 +351,7 @@ COPY --from=editorconfig-checker /usr/bin/editorconfig-checker /usr/bin/editorco
 # Install hadolint dockerfile #
 ###############################
 COPY --from=dockerfile-lint /bin/hadolint /usr/bin/hadolint
+COPY --from=dockerfmt /ko-app/dockerfmt /usr/bin/dockerfmt
 
 #################
 # Install shfmt #
@@ -378,32 +387,40 @@ COPY --from=clj-kondo /bin/clj-kondo /usr/bin/
 ####################
 ENV DART_SDK=/usr/lib/dart
 # These COPY directives may be compacted after --parents is supported
-COPY --from=dart --chmod=0755 \
+COPY --from=dart \
+  --chmod=0755 \
   "${DART_SDK}/version" \
   "${DART_SDK}"/
-COPY --from=dart --chmod=0755 \
+COPY --from=dart \
+  --chmod=0755 \
   "${DART_SDK}/bin/dart" \
   "${DART_SDK}/bin/dartaotruntime" \
   "${DART_SDK}/bin"/
-COPY --from=dart --chmod=0755 \
+COPY --from=dart \
+  --chmod=0755 \
   "${DART_SDK}/bin/snapshots/analysis_server_aot.dart.snapshot" \
   "${DART_SDK}/bin/snapshots/analysis_server.dart.snapshot" \
   "${DART_SDK}/bin/snapshots/dartdev_aot.dart.snapshot" \
   "${DART_SDK}/bin/snapshots/frontend_server_aot.dart.snapshot" \
   "${DART_SDK}/bin/snapshots"/
-COPY --from=dart --chmod=0755 \
+COPY --from=dart \
+  --chmod=0755 \
   "${DART_SDK}/lib/_internal" \
   "${DART_SDK}/lib/_internal"
-COPY --from=dart --chmod=0755 \
+COPY --from=dart \
+  --chmod=0755 \
   "${DART_SDK}/lib/async" \
   "${DART_SDK}/lib/async"
-COPY --from=dart --chmod=0755 \
+COPY --from=dart \
+  --chmod=0755 \
   "${DART_SDK}/lib/convert" \
   "${DART_SDK}/lib/convert"
-COPY --from=dart --chmod=0755 \
+COPY --from=dart \
+  --chmod=0755 \
   "${DART_SDK}/lib/core" \
   "${DART_SDK}/lib/core"
-COPY --from=dart --chmod=0755 \
+COPY --from=dart \
+  --chmod=0755 \
   "${DART_SDK}/lib/io" \
   "${DART_SDK}/lib/io"
 
@@ -580,7 +597,8 @@ RUN PS_INSTALL_FOLDER="$(cat /tmp/PS_INSTALL_FOLDER)" \
 # Install Azure Resource Manager Template Toolkit (arm-ttk) #
 #############################################################
 COPY scripts/install-arm-ttk.sh /
-RUN --mount=type=secret,id=GITHUB_TOKEN /install-arm-ttk.sh && rm -rf /install-arm-ttk.sh
+RUN --mount=type=secret,id=GITHUB_TOKEN \
+  /install-arm-ttk.sh && rm -rf /install-arm-ttk.sh
 
 # Run to build version file and validate image again because we installed more linters
 ENV IMAGE="standard"

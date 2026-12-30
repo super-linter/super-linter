@@ -173,6 +173,7 @@ control "super-linter-installed-commands" do
     { linter_name: "composer" },
     { linter_name: "cpplint" },
     { linter_name: "dart" },
+    { linter_name: "dockerfmt", version_option: "version" },
     { linter_name: "dotenv-linter" },
     { linter_name: "dotnet" },
     { linter_name: "editorconfig-checker", version_option: "-version" },

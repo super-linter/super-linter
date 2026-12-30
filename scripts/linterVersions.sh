@@ -22,6 +22,7 @@ LINTER_NAMES_ARRAY['CPP']="cpplint"
 LINTER_NAMES_ARRAY['CSS']="stylelint"
 LINTER_NAMES_ARRAY['CSS_PRETTIER']="prettier"
 LINTER_NAMES_ARRAY['DART']="dart"
+LINTER_NAMES_ARRAY['DOCKERFILE_DOCKERFMT']="dockerfmt"
 LINTER_NAMES_ARRAY['DOCKERFILE_HADOLINT']="hadolint"
 LINTER_NAMES_ARRAY['EDITORCONFIG']="editorconfig-checker"
 LINTER_NAMES_ARRAY['ENV']="dotenv-linter"
@@ -163,6 +164,8 @@ for LANGUAGE in "${!LINTER_NAMES_ARRAY[@]}"; do
     GET_VERSION_CMD="$(${LINTER} --version | awk '{ print $4 }')"
   elif [[ "${LINTER}" == "goreleaser" ]]; then
     GET_VERSION_CMD="$(${LINTER} --version | grep 'GitVersion' | awk '{ print $2 }')"
+  elif [[ "${LINTER}" == "dockerfmt" ]]; then
+    GET_VERSION_CMD="$("${LINTER}" version | awk '{ print $2 }')"
   elif [[ "${LINTER}" == "hadolint" ]]; then
     GET_VERSION_CMD="$(${LINTER} --version | awk '{ print $4 }')"
   elif [[ "${LINTER}" == "isort" ]]; then

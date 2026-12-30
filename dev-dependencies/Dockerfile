@@ -4,7 +4,7 @@ SHELL ["/bin/bash", "-o", "errexit", "-o", "nounset", "-o", "pipefail", "-c"]
 
 RUN apt-get update \
   && apt-get --assume-yes --no-install-recommends install \
-  jq \
+    jq \
   && rm -rf /var/lib/apt/lists/*
 
 ENV APP_DIR=/app

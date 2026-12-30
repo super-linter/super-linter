@@ -22,6 +22,7 @@
 | CSS                          | Fail ❌           |
 | CSS_PRETTIER                 | Fail ❌           |
 | DART                         | Fail ❌           |
+| DOCKERFILE_DOCKERFMT         | Fail ❌           |
 | DOCKERFILE_HADOLINT          | Fail ❌           |
 | DOTNET_SLN_FORMAT_ANALYZERS  | Fail ❌           |
 | DOTNET_SLN_FORMAT_STYLE      | Fail ❌           |

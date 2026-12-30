@@ -22,6 +22,7 @@
 | CSS                          | Pass ✅           |
 | CSS_PRETTIER                 | Pass ✅           |
 | DART                         | Pass ✅           |
+| DOCKERFILE_DOCKERFMT         | Pass ✅           |
 | DOCKERFILE_HADOLINT          | Pass ✅           |
 | DOTNET_SLN_FORMAT_ANALYZERS  | Pass ✅           |
 | DOTNET_SLN_FORMAT_STYLE      | Pass ✅           |
