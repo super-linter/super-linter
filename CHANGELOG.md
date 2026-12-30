@@ -1,5 +1,69 @@
 # Changelog
 
+## [10.0.0](https://github.com/super-linter/super-linter/compare/v9.0.0...v10.0.0) (2026-12-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* the image doesn't ship next, react-dom, react-intl, react-redux, react-router-dom, eslint-plugin-react-hooks, @babel/eslint-parser, @babel/preset-react, and @babel/preset-typescript anymore. ESLint configurations that depend on them, for example by setting parser to @babel/eslint-parser, need the repository's own dependencies installed before running Super-linter, or an image based on the Super-linter image that adds them.
+
+### 🚀 Features
+
+* add an option to ignore the repository prettier config for the summary ([#8180](https://github.com/super-linter/super-linter/issues/8180)) ([c61846c](https://github.com/super-linter/super-linter/commit/c61846cda28f5b8f0dbdbfe02fa766ceaa0d0d92))
+* **clang-format:** check inline C++ files ([#8277](https://github.com/super-linter/super-linter/issues/8277)) ([143e2fb](https://github.com/super-linter/super-linter/commit/143e2fb724a8cdb5809e1a658bf9ed2ce1d5bcc5)), refs [#8110](https://github.com/super-linter/super-linter/issues/8110)
+* **dockerfile:** add dockerfmt ([#8282](https://github.com/super-linter/super-linter/issues/8282)) ([4800920](https://github.com/super-linter/super-linter/commit/480092050f74c14342f6df1678c1d4f8840a762a))
+
+
+### 🐛 Bugfixes
+
+* bump dotnet/sdk and quiet first-run output ([#8264](https://github.com/super-linter/super-linter/issues/8264)) ([1c5288b](https://github.com/super-linter/super-linter/commit/1c5288bfb2450814ad5d914f2748027dd332a108))
+* fetch Terraform modules before running TFLint ([#8204](https://github.com/super-linter/super-linter/issues/8204)) ([449977a](https://github.com/super-linter/super-linter/commit/449977ab2aa7b236fbe6f8153e4b416722e9c019))
+* honor ENABLE_COMMITLINT_EDIT_MODE ([#8203](https://github.com/super-linter/super-linter/issues/8203)) ([f3d2be9](https://github.com/super-linter/super-linter/commit/f3d2be9641b5e0f7da01410903e3a0ab803dd0d1))
+
+
+### ⬆️ Dependency updates
+
+* **bundler:** bump rubocop-rspec_rails ([#8288](https://github.com/super-linter/super-linter/issues/8288)) ([cbd3bb1](https://github.com/super-linter/super-linter/commit/cbd3bb1346d5456fce5b9843992bca94fa5e0ad5))
+* **bundler:** bump the rubocop group across 1 directory with 7 updates ([#8254](https://github.com/super-linter/super-linter/issues/8254)) ([9ab18c7](https://github.com/super-linter/super-linter/commit/9ab18c78d295e0a50ccf201b018aefd7dd074303))
+* **docker:** bump the docker group across 1 directory with 17 updates ([#8260](https://github.com/super-linter/super-linter/issues/8260)) ([ab182e4](https://github.com/super-linter/super-linter/commit/ab182e4fe348d20440eb71aed3d316f60f69d668))
+* **java:** bump com.google.googlejavaformat:google-java-format ([#8271](https://github.com/super-linter/super-linter/issues/8271)) ([e6a2014](https://github.com/super-linter/super-linter/commit/e6a2014800d82b79752f79cdea77e9128fdcc1de))
+* **java:** bump com.puppycrawl.tools:checkstyle from 14.1.0 to 14.5.0 in /dependencies/checkstyle in the java-gradle group across 1 directory ([#8177](https://github.com/super-linter/super-linter/issues/8177)) ([42fbe93](https://github.com/super-linter/super-linter/commit/42fbe93b5c5c6519b7212189793bf755d33068ac))
+* **npm:** bump @coffeelint/cli from 5.2.11 to 5.2.15 in /dependencies ([#8236](https://github.com/super-linter/super-linter/issues/8236)) ([bc91550](https://github.com/super-linter/super-linter/commit/bc91550d74ed266a738fd845eaf6d05426657294))
+* **npm:** bump @stoplight/spectral-cli in /dependencies ([#8244](https://github.com/super-linter/super-linter/issues/8244)) ([1c2cf3a](https://github.com/super-linter/super-linter/commit/1c2cf3a32a8c4725255284d34605b9d0835b599e))
+* **npm:** bump follow-redirects from 1.16.0 to 1.16.3 in /dependencies ([#8273](https://github.com/super-linter/super-linter/issues/8273)) ([da49402](https://github.com/super-linter/super-linter/commit/da49402351b3440b6169db9eb1c1b6e7b7ea57d2))
+* **npm:** bump the npm-security-updates group across 1 directory with 1 update ([#8296](https://github.com/super-linter/super-linter/issues/8296)) ([88ead00](https://github.com/super-linter/super-linter/commit/88ead0076f88131d80e33db8040f65ef56ab925c))
+* **npm:** bump the npm-security-updates group across 1 directory with 20 updates ([#8272](https://github.com/super-linter/super-linter/issues/8272)) ([184cb97](https://github.com/super-linter/super-linter/commit/184cb97964ba3c42dee5a5dd4bb23e2e93b7e4c9))
+* **npm:** bump undici ([#8158](https://github.com/super-linter/super-linter/issues/8158)) ([a5c381c](https://github.com/super-linter/super-linter/commit/a5c381cd51b60c817deeab570c14bb5a52a8f700))
+* **php:** bump the composer group across 1 directory with 2 updates ([#8194](https://github.com/super-linter/super-linter/issues/8194)) ([9b0cbd2](https://github.com/super-linter/super-linter/commit/9b0cbd24ecf5d0ffc3bde8045584626ec4e6cf11))
+* **php:** bump the composer group across 1 directory with 2 updates ([#8269](https://github.com/super-linter/super-linter/issues/8269)) ([289fd70](https://github.com/super-linter/super-linter/commit/289fd7068ed0daaa4a7346e6f407aab4eac48b63))
+* **php:** bump the composer group across 1 directory with 2 updates ([#8294](https://github.com/super-linter/super-linter/issues/8294)) ([d88fd4b](https://github.com/super-linter/super-linter/commit/d88fd4ba99f614f3dde653991e7a95c00f240b92))
+* **php:** bump vimeo/psalm ([#8270](https://github.com/super-linter/super-linter/issues/8270)) ([3e5bc9b](https://github.com/super-linter/super-linter/commit/3e5bc9b38646b478d114dd9946d27f2588a63790))
+* **php:** bump vimeo/psalm ([#8297](https://github.com/super-linter/super-linter/issues/8297)) ([4a043a2](https://github.com/super-linter/super-linter/commit/4a043a228fafae856fda75b9f5c247b03b221a9a))
+* **python:** bump the pip group across 1 directory with 15 updates ([#8239](https://github.com/super-linter/super-linter/issues/8239)) ([52e02cc](https://github.com/super-linter/super-linter/commit/52e02ccb0aa8b8b92aea20cdccde4d6e5403a112))
+* **python:** bump the pip group across 1 directory with 3 updates ([#8292](https://github.com/super-linter/super-linter/issues/8292)) ([13736c9](https://github.com/super-linter/super-linter/commit/13736c98c6ff85ed73f0f0c5dfef224f1931aa8c))
+
+
+### 🧰 Maintenance
+
+* bump dotnet/sdk to 10.0.404-alpine3.24 ([#8246](https://github.com/super-linter/super-linter/issues/8246)) ([2ceff9b](https://github.com/super-linter/super-linter/commit/2ceff9bf7a7d19b102e71af6206fb0fd879f942e))
+* create Python venvs without a bundled pip ([#8205](https://github.com/super-linter/super-linter/issues/8205)) ([3b13f96](https://github.com/super-linter/super-linter/commit/3b13f9624694543371f93e26666f39dfd8660389))
+* create release tag before draft release ([#8175](https://github.com/super-linter/super-linter/issues/8175)) ([660f794](https://github.com/super-linter/super-linter/commit/660f7941b2c2793aa514a737ee4043f8e9c2269f))
+* **deps:** bump the go_modules group across 3 directories with 1 update ([#8235](https://github.com/super-linter/super-linter/issues/8235)) ([1852d65](https://github.com/super-linter/super-linter/commit/1852d65d9b4e8a34bf7f290522253b84def5898e))
+* **dev-docker:** bump node ([#8196](https://github.com/super-linter/super-linter/issues/8196)) ([a01031c](https://github.com/super-linter/super-linter/commit/a01031cbb6c6c03a964b9bc0676c297c5ee46a4d))
+* **dev-docker:** bump node ([#8289](https://github.com/super-linter/super-linter/issues/8289)) ([7c98c7e](https://github.com/super-linter/super-linter/commit/7c98c7edb28d4cac54348c965d340536de112548))
+* **dev-docker:** bump node in /dev-dependencies in the docker-dev group ([#8268](https://github.com/super-linter/super-linter/issues/8268)) ([607ad45](https://github.com/super-linter/super-linter/commit/607ad459a653d7ee9a8d09a8191151208c7f7d68))
+* **dev-npm:** bump brace-expansion ([#8167](https://github.com/super-linter/super-linter/issues/8167)) ([a73c31a](https://github.com/super-linter/super-linter/commit/a73c31af010ae4bb65b63805cd71a09ddb7df958))
+* **dev-npm:** bump minimatch ([#8295](https://github.com/super-linter/super-linter/issues/8295)) ([746a1a7](https://github.com/super-linter/super-linter/commit/746a1a70b3cfeeca39ba058acfc2653e89a5b89c))
+* **dev-npm:** bump release-please ([#8259](https://github.com/super-linter/super-linter/issues/8259)) ([82ca208](https://github.com/super-linter/super-linter/commit/82ca208a0edf3eff1918e52a8ec70f4f7dfbaeb9))
+* **dev-npm:** bump the npm-dev-security-updates group across 1 directory with 4 updates ([#8267](https://github.com/super-linter/super-linter/issues/8267)) ([1cb0a26](https://github.com/super-linter/super-linter/commit/1cb0a269b9abf6d97e1f1fb31c643c2e55f73374))
+* fix dead jscpd documentation link in upgrade guide ([#8229](https://github.com/super-linter/super-linter/issues/8229)) ([60f993c](https://github.com/super-linter/super-linter/commit/60f993c4ab1cd9156df93b98fa0b564fd421c1fa))
+* **github-actions:** bump github-community-projects/contributors ([#8184](https://github.com/super-linter/super-linter/issues/8184)) ([2cfc47b](https://github.com/super-linter/super-linter/commit/2cfc47b7c71715df2ab7b8080441cee7f8089b8a))
+* **github-actions:** bump googleapis/release-please-action ([#8266](https://github.com/super-linter/super-linter/issues/8266)) ([c76900e](https://github.com/super-linter/super-linter/commit/c76900e8368a302edcf88355e28cb919e9e28b65))
+* **github-actions:** bump googleapis/release-please-action ([#8290](https://github.com/super-linter/super-linter/issues/8290)) ([a5c94f6](https://github.com/super-linter/super-linter/commit/a5c94f60469ea70f1d9f4138a79d0f42757dbaa1))
+* **github-actions:** bump the dev-ci-tools group across 1 directory with 4 updates ([#8261](https://github.com/super-linter/super-linter/issues/8261)) ([e31ff6c](https://github.com/super-linter/super-linter/commit/e31ff6c5d8772f80a64520ffea0dac4ffb46a0aa))
+* remove unused npm dependencies ([#8206](https://github.com/super-linter/super-linter/issues/8206)) ([0209c20](https://github.com/super-linter/super-linter/commit/0209c200ae860f13235e78f50a36ed21c198ba4f))
+* upgrade actions/checkout from v6 to v7 ([#8221](https://github.com/super-linter/super-linter/issues/8221)) ([1f01120](https://github.com/super-linter/super-linter/commit/1f01120931afcf64497b9413d84bda5fe7f0c709))
+
 ## [9.0.0](https://github.com/super-linter/super-linter/compare/v8.7.0...v9.0.0) (2026-10-01)
 
 
