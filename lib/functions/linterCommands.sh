@@ -270,6 +270,7 @@ LINTER_COMMANDS_ARRAY_SNAKEMAKE_SNAKEFMT=(snakefmt --config "${SNAKEMAKE_SNAKEFM
 LINTER_COMMANDS_ARRAY_SPELL_CODESPELL=(codespell --config "${SPELL_CODESPELL_LINTER_RULES}")
 LINTER_COMMANDS_ARRAY_STATES=(asl-validator --json-path)
 LINTER_COMMANDS_ARRAY_SQLFLUFF=(sqlfluff)
+LINTER_COMMANDS_ARRAY_SWIFT_SWIFTLINT=(swiftlint-lint)
 LINTER_COMMANDS_ARRAY_TERRAFORM_FMT=(terraform fmt)
 # The TF_DATA_DIR path must match the one that RunAdditionalInstalls (in
 # detectFiles.sh) uses when fetching Terraform modules, so that TFLint finds

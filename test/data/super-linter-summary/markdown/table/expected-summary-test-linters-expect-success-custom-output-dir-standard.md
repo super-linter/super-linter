@@ -90,6 +90,7 @@
 | SPELL_CODESPELL              | Pass ✅           |
 | STATES                       | Pass ✅           |
 | SQLFLUFF                     | Pass ✅           |
+| SWIFT_SWIFTLINT              | Pass ✅           |
 | TERRAFORM_FMT                | Pass ✅           |
 | TERRAFORM_TFLINT             | Pass ✅           |
 | TERRAGRUNT                   | Pass ✅           |

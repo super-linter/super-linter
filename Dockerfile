@@ -34,6 +34,15 @@ FROM ghcr.io/yannh/kubeconform:v0.8.0 AS kubeconform
 
 FROM python:3.14.7-alpine3.24 AS python-base
 
+# The official Linux archives include a musl static binary and its licenses.
+FROM python-base AS swiftlint-amd64
+ADD --checksum=sha256:caeed6f4a679c35539ffaf124f6c4ab4a8416917f7d8796279dc52b74026059d https://github.com/realm/SwiftLint/releases/download/0.65.1/swiftlint_linux_amd64.zip /tmp/swiftlint.zip
+FROM python-base AS swiftlint-arm64
+ADD --checksum=sha256:9ffa52f478e6d8eb485d37d14715ffac90abc81c58f3370d598bf75be05605f8 https://github.com/realm/SwiftLint/releases/download/0.65.1/swiftlint_linux_arm64.zip /tmp/swiftlint.zip
+FROM swiftlint-${TARGETARCH} AS swiftlint
+RUN unzip -q /tmp/swiftlint.zip swiftlint-static LICENSE LICENSE.mimalloc -d /tmp/swiftlint \
+  && mv /tmp/swiftlint/swiftlint-static /tmp/swiftlint/swiftlint
+
 FROM python-base AS clang-format
 
 RUN apk add --no-cache \
@@ -557,6 +566,11 @@ ENV BUILD_VERSION=$BUILD_VERSION
 # Build the standard variant #
 ##############################
 FROM base_image AS standard
+
+# Include the static SwiftLint executable only in the standard image.
+COPY --from=swiftlint /tmp/swiftlint/swiftlint /usr/bin/swiftlint
+COPY --from=swiftlint /tmp/swiftlint/LICENSE /tmp/swiftlint/LICENSE.mimalloc /usr/share/licenses/swiftlint/
+COPY --chmod=755 scripts/swiftlint-lint.sh /usr/bin/swiftlint-lint
 
 # https://docs.docker.com/engine/reference/builder/#automatic-platform-args-in-the-global-scope
 ARG TARGETARCH

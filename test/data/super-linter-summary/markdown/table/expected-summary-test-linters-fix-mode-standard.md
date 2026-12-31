@@ -55,6 +55,7 @@
 | SNAKEMAKE_SNAKEFMT           | Pass ✅           |
 | SPELL_CODESPELL              | Pass ✅           |
 | SQLFLUFF                     | Pass ✅           |
+| SWIFT_SWIFTLINT              | Pass ✅           |
 | TERRAFORM_FMT                | Pass ✅           |
 | TSX                          | Fail ❌           |
 | TYPESCRIPT_ES                | Pass ✅           |

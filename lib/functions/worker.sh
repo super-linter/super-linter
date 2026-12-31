@@ -97,8 +97,8 @@ function LintCodebase() {
   fi
   debug "PARALLEL_COMMAND for ${FILE_TYPE}: ${PARALLEL_COMMAND[*]}"
 
-  # The following linters support linting one file at a time, and don't support linting a list of files,
-  # so we cannot pass more than one file per invocation
+  # These commands need one file per invocation. The SwiftLint wrapper
+  # distinguishes an excluded file from a missing file using that path.
   if [[ "${FILE_TYPE}" == "ANSIBLE" ]] ||
     [[ "${FILE_TYPE}" == "ARM" ]] ||
     [[ "${FILE_TYPE}" == "BASH_EXEC" ]] ||
@@ -119,6 +119,7 @@ function LintCodebase() {
     [[ "${FILE_TYPE}" == "SNAKEMAKE_LINT" ]] ||
     [[ "${FILE_TYPE}" == "SQLFLUFF" ]] ||
     [[ "${FILE_TYPE}" == "STATES" ]] ||
+    [[ "${FILE_TYPE}" == "SWIFT_SWIFTLINT" ]] ||
     [[ "${FILE_TYPE}" == "TERRAFORM_TFLINT" ]] ||
     [[ "${FILE_TYPE}" == "TERRAGRUNT" ]]; then
     debug "${FILE_TYPE} doesn't support linting files in batches. Configure the linter to run over the files to lint one by one"
