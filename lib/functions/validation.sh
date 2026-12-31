@@ -24,6 +24,7 @@ function ValidateBooleanConfigurationVariables() {
   ValidateBooleanVariable "LOG_VERBOSE" "${LOG_VERBOSE}"
   ValidateBooleanVariable "LOG_WARN" "${LOG_WARN}"
   ValidateBooleanVariable "MULTI_STATUS" "${MULTI_STATUS}"
+  ValidateBooleanVariable "PYTHON_RUFF_USE_NATIVE_CONFIG" "${PYTHON_RUFF_USE_NATIVE_CONFIG:-false}"
   ValidateBooleanVariable "REMOVE_ANSI_COLOR_CODES_FROM_OUTPUT" "${REMOVE_ANSI_COLOR_CODES_FROM_OUTPUT}"
   ValidateBooleanVariable "RUN_LOCAL" "${RUN_LOCAL}"
   ValidateBooleanVariable "SAVE_SUPER_LINTER_OUTPUT" "${SAVE_SUPER_LINTER_OUTPUT}"

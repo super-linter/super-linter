@@ -16,6 +16,13 @@ GetLinterRules() {
   LANGUAGE_LINTER_RULES="${LANGUAGE_NAME}_LINTER_RULES"
   debug "Initializing linter configuration file for ${LANGUAGE_NAME}. Variable names for language file name: ${LANGUAGE_FILE_NAME}, language linter rules: ${LANGUAGE_LINTER_RULES}"
 
+  if [[ "${PYTHON_RUFF_USE_NATIVE_CONFIG:-false}" == "true" &&
+    ("${LANGUAGE_NAME}" == "PYTHON_RUFF" || "${LANGUAGE_NAME}" == "PYTHON_RUFF_FORMAT") ]]; then
+    debug "Using Ruff native configuration discovery for ${LANGUAGE_NAME}"
+    export "${LANGUAGE_LINTER_RULES}="
+    return
+  fi
+
   # Check if the language rules variables are defined
   if [ -z "${!LANGUAGE_FILE_NAME+x}" ]; then
     debug "${LANGUAGE_FILE_NAME} is not set. Skipping loading configuration file for ${LANGUAGE_NAME}..."
