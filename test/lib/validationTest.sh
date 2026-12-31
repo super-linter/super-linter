@@ -550,6 +550,9 @@ ValidateCommitlintConfigurationTest() {
   initialize_git_repository "${GITHUB_WORKSPACE}"
 
   local ENFORCE_COMMITLINT_CONFIGURATION_CHECK="false"
+  # Exercise configuration validation outside a commit range.
+  # shellcheck disable=SC2034
+  local GITHUB_BEFORE_SHA=""
 
   VALIDATE_GIT_COMMITLINT="false"
   if ! ValidateCommitlintConfiguration "${GITHUB_WORKSPACE}" "${ENFORCE_COMMITLINT_CONFIGURATION_CHECK}"; then
@@ -579,6 +582,42 @@ ValidateCommitlintConfigurationTest() {
   fi
 
   notice "${FUNCTION_NAME} PASS"
+}
+
+ValidateCommitlintEmptyRangeTest() {
+  local GITHUB_WORKSPACE
+  GITHUB_WORKSPACE="$(mktemp -d)"
+  initialize_git_repository "${GITHUB_WORKSPACE}"
+
+  git -C "${GITHUB_WORKSPACE}" commit --allow-empty -m "chore: initialize"
+  local GITHUB_SHA
+  # shellcheck disable=SC2034
+  GITHUB_SHA="$(git -C "${GITHUB_WORKSPACE}" rev-parse HEAD)"
+  local GITHUB_BEFORE_SHA
+  local VALIDATE_GIT_COMMITLINT
+
+  printf "module.exports = {rules: {'type-empty': [2, 'never']}};\n" >"${GITHUB_WORKSPACE}/commitlint.config.cjs"
+  for GITHUB_BEFORE_SHA in "${GITHUB_SHA}" "${DEFAULT_BRANCH}"; do
+    VALIDATE_GIT_COMMITLINT="true"
+    if ! ValidateCommitlintConfiguration "${GITHUB_WORKSPACE}" "true"; then
+      fatal "Commitlint configuration should pass for an empty range"
+    fi
+    if [[ "${VALIDATE_GIT_COMMITLINT}" != "false" ]]; then
+      fatal "Commitlint should be skipped for an empty range"
+    fi
+  done
+
+  # shellcheck disable=SC2034
+  GITHUB_BEFORE_SHA="${GITHUB_SHA}"
+  git -C "${GITHUB_WORKSPACE}" commit --allow-empty -m "chore: add a new commit"
+  # shellcheck disable=SC2034
+  GITHUB_SHA="$(git -C "${GITHUB_WORKSPACE}" rev-parse HEAD)"
+  VALIDATE_GIT_COMMITLINT="true"
+  if ! ValidateCommitlintConfiguration "${GITHUB_WORKSPACE}" "true" || [[ "${VALIDATE_GIT_COMMITLINT}" != "true" ]]; then
+    fatal "Commitlint should remain enabled when the range includes a new commit"
+  fi
+
+  notice "${FUNCNAME[0]} PASS"
 }
 
 InitializeGitBeforeShaReferencePushNoNewCommitsNewBranchTest() {
@@ -1322,6 +1361,7 @@ ValidationVariablesExportTest
 ValidateCheckModeAndFixModeVariablesTest
 CheckIfFixModeIsEnabledTest
 ValidateCommitlintConfigurationTest
+ValidateCommitlintEmptyRangeTest
 InitializeGitBeforeShaReferencePushNoNewCommitsNewBranchTest
 InitializeGitBeforeShaReferenceFastForwardPushTest
 InitializeGitBeforeShaReferenceForcePushTest
