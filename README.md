@@ -828,6 +828,10 @@ consider the following if you set `VALIDATE_ALL_CODEBASE` to `false`:
     in the default branch in the merge commit.
 - `merge_group`, `pull_request` events: Super-linter checks all the files that
   you modified compared to the repository default branch.
+- `release` events: Super-linter checks the files changed between the tagged
+  commit and its merge base with the repository default branch. If the tag
+  points to a commit already on the default branch, there are no changed files
+  to lint. Use `VALIDATE_ALL_CODEBASE: true` to check the full tagged snapshot.
 - `workflow_dispatch` events: Super-linter checks all the files that you
   modified compared to the repository default branch. If you send a
   `workflow_dispatch` event to the default branch of your repository, or to a

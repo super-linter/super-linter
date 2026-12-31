@@ -778,6 +778,39 @@ InitializeGitBeforeShaReferenceMergeCommitRepositoryDispatchTest() {
   notice "${FUNCTION_NAME} PASS"
 }
 
+InitializeGitBeforeShaReferenceReleaseTest() {
+  local FUNCTION_NAME="${FUNCNAME[0]}"
+  info "${FUNCTION_NAME} start"
+
+  GITHUB_WORKSPACE="$(mktemp -d)"
+  initialize_git_repository "${GITHUB_WORKSPACE}"
+  git -C "${GITHUB_WORKSPACE}" commit --allow-empty -m "Common commit"
+  local COMMON_SHA
+  COMMON_SHA="$(git -C "${GITHUB_WORKSPACE}" rev-parse HEAD)"
+
+  git -C "${GITHUB_WORKSPACE}" branch maintenance
+  git -C "${GITHUB_WORKSPACE}" commit --allow-empty -m "Default branch release"
+  git -C "${GITHUB_WORKSPACE}" tag v2.0.0
+  local DEFAULT_RELEASE_SHA
+  DEFAULT_RELEASE_SHA="$(git -C "${GITHUB_WORKSPACE}" rev-parse 'v2.0.0^{commit}')"
+  InitializeGitBeforeShaReference "${DEFAULT_RELEASE_SHA}" "${COMMON_SHA}" "release" "${DEFAULT_BRANCH}"
+  if [[ "${GITHUB_BEFORE_SHA}" != "${DEFAULT_RELEASE_SHA}" ]]; then
+    fatal "The merge base for a release on the default branch should be the tagged commit"
+  fi
+
+  git -C "${GITHUB_WORKSPACE}" switch maintenance
+  git -C "${GITHUB_WORKSPACE}" commit --allow-empty -m "Maintenance branch release"
+  git -C "${GITHUB_WORKSPACE}" tag v1.1.0
+  local MAINTENANCE_RELEASE_SHA
+  MAINTENANCE_RELEASE_SHA="$(git -C "${GITHUB_WORKSPACE}" rev-parse 'v1.1.0^{commit}')"
+  InitializeGitBeforeShaReference "${MAINTENANCE_RELEASE_SHA}" "${COMMON_SHA}" "release" "${DEFAULT_BRANCH}"
+  if [[ "${GITHUB_BEFORE_SHA}" != "${COMMON_SHA}" ]]; then
+    fatal "The merge base for a release on the maintenance branch should be the common commit"
+  fi
+
+  notice "${FUNCTION_NAME} PASS"
+}
+
 InitializeGitBeforeShaReferenceMergeCommitScheduleTest() {
   local FUNCTION_NAME
   FUNCTION_NAME="${FUNCNAME[0]}"
@@ -1329,6 +1362,7 @@ InitializeGitBeforeShaReferenceMergeCommitPullRequestTest
 InitializeGitBeforeShaReferenceMergeCommitPullRequestTargetTest
 InitializeGitBeforeShaReferenceMergeCommitMergeGroupTest
 InitializeGitBeforeShaReferenceMergeCommitRepositoryDispatchTest
+InitializeGitBeforeShaReferenceReleaseTest
 InitializeGitBeforeShaReferenceMergeCommitScheduleTest
 InitializeGitBeforeShaReferenceMergeCommitWorkflowDispatchTest
 InitializeGitBeforeShaReferenceMergeCommitPushTest
