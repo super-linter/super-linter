@@ -57,6 +57,7 @@
 | LATEX                        | Pass ✅           |
 | LUA                          | Pass ✅           |
 | MARKDOWN                     | Pass ✅           |
+| MARKDOWN_AGENT_SKILLS        | Pass ✅           |
 | MARKDOWN_PRETTIER            | Pass ✅           |
 | NATURAL_LANGUAGE             | Pass ✅           |
 | OPENAPI                      | Pass ✅           |

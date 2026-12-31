@@ -154,6 +154,7 @@ control "super-linter-installed-commands" do
 
   linters = [
     { linter_name: "actionlint" },
+    { linter_name: "agent-skills-validator" },
     { linter_name: "ansible-lint", expected_stdout_regex: /(.*)/ },
     { linter_name: "arm-ttk", version_command: "grep -iE 'version' '/usr/bin/arm-ttk' | xargs" },
     { linter_name: "asl-validator" },

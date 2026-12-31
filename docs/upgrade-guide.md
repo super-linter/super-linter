@@ -16,6 +16,11 @@ This document helps you upgrade from a super-linter version to newer ones:
 
 This section helps you upgrade from Super-linter `>=v9.0.0` to `v10.0.0`.
 
+### Agent Skills validation
+
+Super-linter now validates the frontmatter of regular files named `SKILL.md` by
+default. Set `VALIDATE_MARKDOWN_AGENT_SKILLS: false` to disable this check.
+
 ### Unused npm packages
 
 Super-linter `v10.0.0` doesn't ship the following npm packages anymore because
