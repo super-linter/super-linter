@@ -127,7 +127,7 @@ for LANGUAGE in "${!LINTER_NAMES_ARRAY[@]}"; do
   # of the default --version option
 
   if [[ "${LINTER}" == "actionlint" ]]; then
-    GET_VERSION_CMD="$("${LINTER}" --version | head -n 1)"
+    GET_VERSION_CMD="$("${LINTER}" --version | head -n 1 | awk '{ print $2 }')"
   elif [[ "${LINTER}" == "ansible-lint" ]]; then
     GET_VERSION_CMD="$("${LINTER}" --version | grep -v 'available' | awk '{ print $2 }')"
   elif [[ ${LINTER} == "arm-ttk" ]]; then

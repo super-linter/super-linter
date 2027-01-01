@@ -8,6 +8,8 @@ jobs:
   github_actions_good:
     runs-on: ubuntu-latest
     steps:
+      # Check that actionlint supports the self-repository syntax
+      - uses: $/
       - if: ${{ github.actor == 'dependabot[bot]' }}
         run: |
           # CMD
