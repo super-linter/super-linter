@@ -31,7 +31,8 @@ function GenerateFileDiff() {
 
     # Exclude deleted files (lowercase d in --diff-filter)
     # Ref: https://git-scm.com/docs/git-diff-tree#Documentation/git-diff-tree.txt---diff-filterACDMRTUXB
-    git -C "${GITHUB_WORKSPACE}" diff-tree \
+    # Disable quoting of non-ASCII file names so that they match paths on disk.
+    git -C "${GITHUB_WORKSPACE}" -c core.quotePath=false diff-tree \
       --diff-filter=d \
       --no-commit-id \
       --name-only \
@@ -101,7 +102,8 @@ function BuildFileList() {
       local LIST_OF_FILES_IN_REPO
       if ! LIST_OF_FILES_IN_REPO=$(
         set -o pipefail
-        git -C "${GITHUB_WORKSPACE}" ls-tree -r --name-only HEAD | sed "s|^|${GITHUB_WORKSPACE}/|"
+        # Disable quoting of non-ASCII file names so that they match paths on disk.
+        git -C "${GITHUB_WORKSPACE}" -c core.quotePath=false ls-tree -r --name-only HEAD | sed "s|^|${GITHUB_WORKSPACE}/|"
       ); then
         fatal "Failed to get a list of changed files. LIST_OF_FILES_IN_REPO: ${LIST_OF_FILES_IN_REPO}"
       fi
