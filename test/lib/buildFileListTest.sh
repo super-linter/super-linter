@@ -86,6 +86,55 @@ GenerateFileDiffMergeDefaultBranchInPullRequestBranchTest() {
 }
 GenerateFileDiffMergeDefaultBranchInPullRequestBranchTest
 
+GenerateFileDiffNonAsciiFileNameTest() {
+  local FUNCTION_NAME
+  FUNCTION_NAME="${1:-${FUNCNAME[0]}}"
+  info "${FUNCTION_NAME} start"
+
+  local GITHUB_WORKSPACE
+  GITHUB_WORKSPACE="$(mktemp -d)"
+  initialize_git_repository "${GITHUB_WORKSPACE}"
+
+  debug "Create the first commit in ${DEFAULT_BRANCH}"
+  local INIT_COMMIT_FILE_NAME="init-commit.txt"
+  touch "${GITHUB_WORKSPACE}/${INIT_COMMIT_FILE_NAME}"
+  git -C "${GITHUB_WORKSPACE}" add .
+  git -C "${GITHUB_WORKSPACE}" commit -m "${INIT_COMMIT_FILE_NAME}"
+  GIT_ROOT_COMMIT_SHA="$(git -C "${GITHUB_WORKSPACE}" rev-parse HEAD)"
+  debug "GIT_ROOT_COMMIT_SHA: ${GIT_ROOT_COMMIT_SHA}"
+  GITHUB_BEFORE_SHA="${GIT_ROOT_COMMIT_SHA}"
+  debug "Setting GITHUB_BEFORE_SHA to ${GITHUB_BEFORE_SHA}"
+
+  local NON_ASCII_FILE_NAME="non-ASCII characters in the name (é, 한글).json"
+  debug "Create the second commit with ${NON_ASCII_FILE_NAME} in ${DEFAULT_BRANCH}"
+  touch "${GITHUB_WORKSPACE}/${NON_ASCII_FILE_NAME}"
+  git -C "${GITHUB_WORKSPACE}" add .
+  git -C "${GITHUB_WORKSPACE}" commit -m "${NON_ASCII_FILE_NAME}"
+
+  git_log_graph "${GITHUB_WORKSPACE}"
+
+  initialize_github_sha "${GITHUB_WORKSPACE}"
+
+  # shellcheck source=/dev/null
+  source "lib/functions/buildFileList.sh"
+
+  GenerateFileDiff
+
+  debug "RAW_FILE_ARRAY contents: ${RAW_FILE_ARRAY[*]}"
+
+  # shellcheck disable=SC2034
+  local EXPECTED_RAW_FILE_ARRAY=(
+    "${GITHUB_WORKSPACE}/${NON_ASCII_FILE_NAME}"
+  )
+
+  if ! AssertArraysElementsContentMatch "RAW_FILE_ARRAY" "EXPECTED_RAW_FILE_ARRAY"; then
+    fatal "${FUNCTION_NAME} test failed"
+  fi
+
+  notice "${FUNCTION_NAME} PASS"
+}
+GenerateFileDiffNonAsciiFileNameTest
+
 GenerateFileDiffTest() {
   local FUNCTION_NAME
   FUNCTION_NAME="${1:-${FUNCNAME[0]}}"
@@ -358,6 +407,7 @@ BuildFileListValidateAllCodeBaseTest() {
     "parentheses and spaces in the name (test).json"
     "spaces in the name.json"
     "test-file.json"
+    "non-ASCII characters in the name (é, 한글).json"
     'prefix-$(touch file-${BUILD_VERSION})'
   )
 
